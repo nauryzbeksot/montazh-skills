@@ -18,7 +18,7 @@ html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#000}
 .w{display:inline-block;will-change:transform,filter,opacity}
 /* стили слов */
 .s-w{font-family:MontM;font-size:54px;color:#fff;letter-spacing:-0.5px;text-shadow:0 0 18px rgba(255,255,255,.35),0 2px 10px rgba(0,0,0,.55);margin:0 9px}
-.s-t{font-family:MontR;font-size:44px;color:#f2f2f2;letter-spacing:-0.3px;text-shadow:0 0 14px rgba(255,255,255,.3),0 2px 8px rgba(0,0,0,.6);margin:0 7px}
+.s-t{font-family:MontM;font-size:54px;color:#fff;letter-spacing:-0.5px;text-shadow:0 0 18px rgba(255,255,255,.35),0 2px 10px rgba(0,0,0,.55);margin:0 9px}
 .s-b{font-family:Druk;font-size:150px;line-height:.86;color:#fff;text-transform:uppercase;letter-spacing:1px;text-shadow:0 0 26px rgba(255,255,255,.45),0 0 60px rgba(255,255,255,.18),0 4px 14px rgba(0,0,0,.5);margin:0 12px}
 .s-y{font-family:Druk;font-size:150px;line-height:.86;text-transform:uppercase;letter-spacing:1px;color:#fff1a8;text-shadow:0 0 16px rgba(255,210,60,.95),0 0 44px rgba(255,170,0,.5);margin:0 12px}
 .s-r{font-family:Druk;font-size:140px;line-height:.9;text-transform:uppercase;letter-spacing:2px;color:#fff1a8;text-shadow:0 0 16px rgba(255,210,60,.95),0 0 44px rgba(255,170,0,.5);margin:0 12px}
@@ -45,7 +45,7 @@ const PUNCH = [];
 const BR = [];
 // СЦЕНАРИЙ: P(начало, конец, y_верх, [строки]); строка = [[слово, время, стиль], ...]
 // ЦВЕТОВ ВСЕГО 2: белый (обычные слова) и тёплый жёлтый со свечением #fff1a8 (ключевые слова).
-// стили: w — белый Montserrat, t — мелкий белый, b — белый узкий капс Druk, i — белый рукописный,
+// стили: w — белый Montserrat, t — то же, что w (все обычные слова ОДИНАКОВЫЕ: один шрифт, размер, толщина), b — белый узкий капс Druk, i — белый рукописный,
 //        y — жёлтый капс, r — жёлтый капс [в скобках], g/gy — жёлтый рукописный (g чуть меньше)
 // ШРИФТОВ ВСЕГО 3: Montserrat (обычный текст), Druk (капс-акцент), Bad Script (рукописный акцент).
 // В ОДНОЙ ФРАЗЕ — Montserrat + только ОДИН акцентный шрифт: или Druk (b, y, r), или рукописный (i, g, gy, ri). Не смешивать.
