@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Druk;src:url(a/Druk.ttf)}
+@font-face{font-family:MontR;src:url(a/Montserrat-500.ttf)}
+@font-face{font-family:MontM;src:url(a/Montserrat-600.ttf)}
+@font-face{font-family:Script;src:url(a/BadScript.ttf)}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#000}
+#cam{position:absolute;inset:0;transform-origin:50% 35%}
+#cam img{position:absolute;inset:0;width:1080px;height:1920px;object-fit:cover;filter:contrast(1.06) saturate(1.06)}
+#bro{position:absolute;inset:0;display:none;overflow:hidden}
+#bro img{position:absolute;inset:0;width:1080px;height:1920px;object-fit:cover;filter:contrast(1.08) saturate(.92) brightness(.82) sepia(.12)}
+#vig{position:absolute;inset:0;background:radial-gradient(ellipse 85% 70% at 50% 40%,rgba(0,0,0,0) 55%,rgba(0,0,0,.45) 100%)}
+#shade{position:absolute;left:0;right:0;top:980px;height:640px;background:radial-gradient(ellipse 60% 45% at 50% 45%,rgba(0,0,0,.28),rgba(0,0,0,0) 75%);opacity:0}
+#txt{position:absolute;left:40px;right:40px;top:0;height:1920px}
+.ph{position:absolute;left:0;right:0;display:flex;flex-direction:column;align-items:center}
+.ln{margin-top:4px;display:flex;align-items:baseline;justify-content:center;flex-wrap:nowrap;white-space:nowrap}
+.w{display:inline-block;will-change:transform,filter,opacity}
+/* стили слов */
+.s-w{font-family:MontM;font-size:54px;color:#fff;letter-spacing:-0.5px;text-shadow:0 0 18px rgba(255,255,255,.35),0 2px 10px rgba(0,0,0,.55);margin:0 9px}
+.s-t{font-family:MontR;font-size:44px;color:#f2f2f2;letter-spacing:-0.3px;text-shadow:0 0 14px rgba(255,255,255,.3),0 2px 8px rgba(0,0,0,.6);margin:0 7px}
+.s-b{font-family:Druk;font-size:150px;line-height:.86;color:#fff;text-transform:uppercase;letter-spacing:1px;text-shadow:0 0 26px rgba(255,255,255,.45),0 0 60px rgba(255,255,255,.18),0 4px 14px rgba(0,0,0,.5);margin:0 12px}
+.s-y{font-family:Druk;font-size:150px;line-height:.86;text-transform:uppercase;letter-spacing:1px;color:#fff1a8;text-shadow:0 0 16px rgba(255,210,60,.95),0 0 44px rgba(255,170,0,.5);margin:0 12px}
+.s-r{font-family:Druk;font-size:140px;line-height:.9;text-transform:uppercase;letter-spacing:2px;color:#fff1a8;text-shadow:0 0 16px rgba(255,210,60,.95),0 0 44px rgba(255,170,0,.5);margin:0 12px}
+.s-p{font-family:Druk;font-size:150px;line-height:.86;text-transform:uppercase;color:#fff1a8;text-shadow:0 0 16px rgba(255,210,60,.95),0 0 44px rgba(255,170,0,.5);margin:0 12px}
+.s-g{font-family:Script;font-size:96px;line-height:1.18;color:#fff1a8;text-shadow:0 0 16px rgba(255,210,60,.95),0 0 44px rgba(255,170,0,.5);margin:0 10px}
+.s-gy{font-family:Script;font-size:104px;line-height:1.18;color:#fff1a8;text-shadow:0 0 16px rgba(255,210,60,.95),0 0 44px rgba(255,170,0,.5);margin:0 10px}
+.s-i{font-family:Script;font-size:84px;line-height:1.18;color:#fff;text-shadow:0 0 18px rgba(255,255,255,.4),0 2px 10px rgba(0,0,0,.5);margin:0 10px}
+.s-ri{font-family:Script;font-size:84px;line-height:1.18;color:#fff1a8;text-shadow:0 0 16px rgba(255,210,60,.95),0 0 44px rgba(255,170,0,.5);margin:0 10px}
+</style></head><body>
+<div id="cam"><img id="fr"></div>
+<div id="bro"><img id="bfr"></div>
+<div id="vig"></div><div id="shade"></div>
+<div id="txt"></div>
+<script>
+// ============ НАСТРОЙКИ РОЛИКА ============
+const FPS = 30;
+window.DUR = 37.9;                       // длина ролика, с
+const NFR = 1146;                        // кадров в media/frames
+// склейки исходника (смена ракурса) — на каждой зум стартует заново
+const CUTS = [0, 4.83, 8.57, 12.8, 18.2, 21.57, 26.1, 31.13];
+// резкие «толчки» камеры на ключевых словах: [время, сила]
+const PUNCH = [];
+// ПЕРЕБИВКИ (сток-видео): [начало, конец, 'папка в media/b', кадров]
+const BR = [];
+// СЦЕНАРИЙ: P(начало, конец, y_верх, [строки]); строка = [[слово, время, стиль], ...]
+// ЦВЕТОВ ВСЕГО 2: белый (обычные слова) и тёплый жёлтый со свечением #fff1a8 (ключевые слова).
+// стили: w — белый Montserrat, t — мелкий белый, b — белый узкий капс Druk, i — белый рукописный,
+//        y — жёлтый капс, r — жёлтый капс [в скобках], g/gy — жёлтый рукописный (g чуть меньше)
+// ШРИФТОВ ВСЕГО 3: Montserrat (обычный текст), Druk (капс-акцент), Bad Script (рукописный акцент).
+// В ОДНОЙ ФРАЗЕ — Montserrat + только ОДИН акцентный шрифт: или Druk (b, y, r), или рукописный (i, g, gy, ri). Не смешивать.
+// ПЕРЕЧИСЛЕНИЕ (несколько однородных пунктов подряд) — все пункты одним стилем, без акцентов внутри.
+const SCRIPT = [];
+function P(a, b, y, lines, o = {}) { SCRIPT.push({ a, b, y, lines, ...o }); }
+// ==========================================
+/*SCRIPT_HERE*/
+const Y = 1430;
+P(0.00, 1.62, Y, [[['Шүкір', 0.00, 'y'], ['ету', 0.45, 'y']], [['деген', 0.86, 't']]]);
+P(1.70, 3.66, Y, [[['сенің', 1.70, 'w'], ['қазір', 2.06, 'w']], [['қолыңдағы', 2.46, 'b']], [['бар', 3.24, 't'], ['нәрсе', 3.44, 't']]]);
+P(3.72, 6.20, Y, [[['біреудің', 3.72, 'w']], [['дұғасында', 4.54, 'gy']], [['жүрген', 5.24, 't'], ['нәрсе', 5.54, 't']]]);
+P(6.32, 8.18, Y, [[['Шүкір ет,', 6.32, 'w']], [['сенде', 7.00, 't'], ['қол-аяғың', 7.36, 'b']], [['бар', 7.86, 't']]]);
+P(8.28, 10.15, Y, [[['~ тұра аласың', 8.28, 'w']], [['~ қозғала аласың', 9.04, 'w']], [['~ жүре аласың', 9.58, 'w']]]);
+P(10.22, 12.20, Y, [[['~ жия аласың', 10.22, 'w']], [['~ дәм сезе', 10.90, 'w'], ['аласың', 11.26, 'w']]]);
+P(12.60, 14.82, Y, [[['Жататын', 12.60, 'w'], ['жерің бар,', 13.20, 'w']], [['киетін', 13.78, 't'], ['киімің', 14.22, 'b']], [['бар', 14.60, 't']]]);
+P(14.90, 16.40, Y, [[['сөйлесетін', 14.90, 'w']], [['адамың', 15.38, 'b']], [['бар', 15.72, 't']]]);
+P(16.60, 18.02, Y, [[['қасыңда', 16.60, 'w']], [['жақындарың', 17.20, 'y']], [['бар', 17.72, 't']]]);
+P(18.06, 19.10, Y, [[['ата-анаң', 18.06, 'gy']], [['бар', 18.46, 'w']]]);
+P(19.24, 21.20, Y, [[['Сенде', 19.24, 'w']], [['барлық', 19.84, 'b'], ['нәрсе', 20.40, 'b']], [['бар.', 20.92, 't']]]);
+P(21.26, 24.50, Y, [[['Көбірек', 21.26, 'w'], ['керек деме,', 21.92, 'w']], [['керек деме', 22.56, 'r']]]);
+P(24.60, 27.10, Y, [[['өз', 24.60, 'w'], ['өміріңді', 24.86, 'w']], [['бақытсыз', 25.24, 'r']], [['қылудың', 25.82, 't'], ['қажеті', 26.52, 't'], ['жоқ', 26.90, 't']]]);
+P(27.16, 28.90, Y, [[['Сол үшін', 27.16, 'w'], ['қазір', 27.80, 'w']], [['тынышталып', 28.22, 'g']]]);
+P(28.94, 30.82, Y, [[['қолыңдағы', 28.94, 'w']], [['бар нәрсеге', 29.64, 't']], [['шүкір', 30.16, 'y'], ['ет', 30.45, 'y']]]);
+P(30.88, 33.62, Y, [[['Я Раббым,', 30.88, 'w']], [['мен де мұның', 31.70, 't'], ['барлығының', 32.74, 't']], [['барлығына', 33.24, 'b']]]);
+P(33.66, 34.98, Y, [[['шүкір', 33.66, 'y']], [['еттім', 34.54, 'y']]]);
+P(35.08, 37.90, Y, [[['Әлхамдулиллаһ', 35.08, 'gy']], [['деп', 36.24, 'w'], ['айт', 36.86, 'w']]]);
+BR.push([3.72, 6.25, 'pray', 81], [8.28, 10.15, 'legs', 63], [12.60, 14.85, 'home', 75], [16.60, 18.15, 'hand', 51], [24.40, 27.10, 'sea', 84], [30.88, 33.62, 'mosque', 90]);
+PUNCH.push([2.46, 0.04], [7.36, 0.04], [17.20, 0.04], [19.84, 0.05], [22.56, 0.05], [25.24, 0.05], [30.16, 0.05], [33.66, 0.05]);
+
+// ---------- движок ----------
+const txt = document.getElementById('txt'), cam = document.getElementById('cam'), fr = document.getElementById('fr');
+SCRIPT.forEach(ph => {
+  const d = document.createElement('div'); d.className = 'ph'; d.style.top = ph.y + 'px'; ph.el = d; ph.ws = [];
+  ph.lines.forEach(line => {
+    const l = document.createElement('div'); l.className = 'ln';
+    if (line.mt !== undefined) l.style.marginTop = line.mt + 'px';
+    line.forEach(([text, t, st]) => {
+      const s = document.createElement('span'); s.className = 'w s-' + st;
+      s.textContent = st === 'r' ? '[' + text + ']' : text;
+      l.appendChild(s); ph.ws.push({ el: s, t });
+    });
+    d.appendChild(l);
+  });
+  txt.appendChild(d);
+});
+SCRIPT.sort((p, q) => p.a - q.a).forEach((ph, i, A) => { ph.e = Math.min(ph.b, A[i + 1] ? A[i + 1].a - 0.2 : 1e9); });
+const cl = x => Math.max(0, Math.min(1, x));
+const eo = x => 1 - Math.pow(1 - x, 3);
+let SFX = [];
+window.SFX = SFX;
+window.render = async (t) => {
+  const i = Math.min(NFR - 1, Math.round(t * FPS));
+  const src = 'media/frames/' + String(i).padStart(5, '0') + '.jpg';
+  if (fr.getAttribute('src') !== src) { fr.src = src; await fr.decode().catch(() => {}); }
+  // камера: медленный наезд в каждом шоте + толчки
+  const c0 = CUTS.filter(c => c <= t + 1e-6).pop() || 0;
+  const c1 = CUTS.find(c => c > t + 1e-6) || window.DUR;
+  let z = 1.0 + 0.045 * eo(cl((t - c0) / (c1 - c0)));
+  z += 0.05 * (1 - eo(cl((t - c0) / 0.35)));          // мягкий «вход» после склейки
+  PUNCH.forEach(([pt, k]) => { const u = (t - pt) / 0.5; if (u >= 0 && u < 1) z += (k || 0.06) * Math.sin(Math.PI * Math.min(1, u * 2.2)) * (1 - u * 0.4); });
+  cam.style.transform = `scale(${z.toFixed(4)})`;
+  // перебивки
+  const bro = document.getElementById('bro'), bfr = document.getElementById('bfr');
+  const br = BR.find(([a, b]) => t >= a && t < b);
+  if (br) {
+    const [a, b, name, n] = br, k = Math.min(n - 1, Math.round((t - a) * FPS));
+    const bs = 'media/b/' + name + '/' + String(k).padStart(5, '0') + '.jpg';
+    if (bfr.getAttribute('src') !== bs) { bfr.src = bs; await bfr.decode().catch(() => {}); }
+    const u = cl((t - a) / 0.22);                          // вход: зум-блюр
+    const bz = 1.0 + 0.10 * (1 - eo(u)) + 0.05 * cl((t - a) / (b - a));
+    bfr.style.transform = `scale(${bz.toFixed(4)})`;
+    bro.style.filter = u < 1 ? `blur(${((1 - eo(u)) * 14).toFixed(1)}px)` : '';
+    bro.style.display = 'block';
+  } else bro.style.display = 'none';
+  // титры
+  let anyOn = 0;
+  SCRIPT.forEach(ph => {
+    const on = t >= ph.a - 0.05 && t < ph.e + 0.2 + (location.search.includes('full') ? 0.5 : 0);
+    ph.el.style.display = on ? 'flex' : 'none'; if (!on) return; anyOn = 1;
+    const q = location.search.includes('full') ? 0 : cl((t - ph.e) / 0.2);   // ?full — превью: фраза целиком, без ухода                    // уход фразы
+    ph.ws.forEach(({ el, t: wt }) => {
+      const p = eo(cl((t - wt) / 0.3));
+      const op = p * (1 - q), bl = (1 - p) * 18 + q * 14;
+      el.style.opacity = op.toFixed(3);
+      el.style.transform = `translateY(${((1 - p) * 22 - q * 10).toFixed(1)}px) scale(${(1.14 - 0.14 * p).toFixed(3)})`;
+      el.style.filter = (el.dataset.f || '') + (bl > 0.2 ? ` blur(${bl.toFixed(1)}px)` : '');
+    });
+  });
+  document.getElementById('shade').style.opacity = anyOn ? 1 : 0;
+};
+// сохраняем исходные фильтры свечения (drop-shadow), чтобы блюр к ним добавлялся
+document.querySelectorAll('.w').forEach(el => { const f = getComputedStyle(el).filter; el.dataset.f = f === 'none' ? '' : f; });
+window.READY = document.fonts.ready.then(() => render(0));
+</script></body></html>
