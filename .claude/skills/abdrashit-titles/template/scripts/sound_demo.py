@@ -2,7 +2,8 @@
 # python3 scripts/sound_demo.py text|broll  -> sounds_demo/<тип>.mp4
 import sys, subprocess, re, os
 kind = sys.argv[1]
-S = '/home/user/montazh-skills/.claude/skills/'
+import pathlib
+S = str(pathlib.Path(__file__).resolve().parents[3]) + '/'   # папка .claude/skills (скрипт запускать из копии внутри репозитория)
 OPT = {
  'text': [S+'nurs-shym-trip/template/a/sfx_pro/pop.wav', S+'nurs-shym-trip/template/a/sfx_pro/tick.wav', S+'nurs-shym-trip/template/a/sfx_pro/click.wav',
           S+'nurs-shym-trip/template/a/sfx_pro/crunch1.wav', S+'clean-premium/template/a/sfx/ding.wav', S+'motion-graphic/template/a/sfx/swish.wav'],
