@@ -1,56 +1,67 @@
-# Музыка (тихий эмоциональный эмбиент + пиано) и звуки синтезом. Ничего скачивать не надо.
-# python3 scripts/sound.py ДЛИНА "вжухи через запятую" "удары через запятую" "блеск через запятую"
-import sys, numpy as np, wave
-SR = 48000
-dur = float(sys.argv[1]); L = lambda s: [float(x) for x in s.split(',') if x.strip()] if len(sys.argv) > 1 else []
-wh, hits, shine = L(sys.argv[2]), L(sys.argv[3]), L(sys.argv[4])
-n = int(dur * SR); t = np.arange(n) / SR
-rng = np.random.default_rng(7)
-def f(note): return 440 * 2 ** ((note - 69) / 12)
+# Музыка и звуки синтезом (ничего не скачивается). Времена берутся прямо из video.html:
+#   - «фук» — мягкий тихий выдох воздуха на КАЖДОЕ ключевое слово (стили b, y, r, p, g, gy, i, ri);
+#   - «шуух» — другой звук (ниже, с тёплым тоном) на начало И конец каждой перебивки (BR);
+#   - музыка — очень тихий спокойный эмбиент (длинные аккорды + редкие ноты), приглушается под голос в mix.py.
+# python3 scripts/sound.py      -> media/music.wav, media/sfx.wav
+import re, wave, numpy as np
+h = open('video.html', encoding='utf-8').read()
+DUR = float(re.search(r'window\.DUR = ([\d.]+)', h).group(1))
+KEY = sorted({float(t) for t, st in re.findall(r"', ([\d.]+), '(\w+)'\]", h) if st not in ('w', 't')})
+BR = [(float(a), float(b)) for a, b in re.findall(r"\[([\d.]+), ([\d.]+), '\w+', \d+\]", h.split('BR.push(')[1].split(';')[0])] if 'BR.push(' in h else []
+SR = 48000; n = int(DUR * SR); t = np.arange(n) / SR
+rng = np.random.default_rng(3)
+def lp(x, k):            # простой фильтр низких частот
+    y = np.copy(x)
+    for i in range(1, len(y)): y[i] = y[i - 1] + k * (y[i] - y[i - 1])
+    return y
+f = lambda m: 440 * 2 ** ((m - 69) / 12)
+
+# ---------- музыка: спокойный эмбиент ----------
 music = np.zeros((n, 2))
-# аккорды: Am - F - C - G, по 4.8 с
-prog = [[57, 60, 64, 69], [53, 57, 60, 65], [48, 55, 60, 64], [55, 59, 62, 67]]
-bar = 4.8
-for i in range(int(dur / bar) + 1):
-    ch = prog[i % 4]; s0 = i * bar
-    seg = (t >= s0 - 0.6) & (t < s0 + bar + 0.6); tt = t[seg] - s0
-    env = np.clip((tt + 0.6) / 1.2, 0, 1) * np.clip((bar + 0.6 - tt) / 1.2, 0, 1)
-    pad = sum(np.sin(2 * np.pi * f(m) * tt * (1 + d)) for m in ch for d in (-0.003, 0.003)) / 8
-    pad += 0.5 * np.sin(2 * np.pi * f(ch[0] - 12) * tt)
-    music[seg, 0] += 0.16 * env * pad; music[seg, 1] += 0.16 * env * pad
-    # пиано: арпеджио по восьмым
-    for k in range(8):
-        st = s0 + k * bar / 8; m = ch[[0, 2, 1, 3, 2, 1, 3, 2][k]] + 12
-        a = int(st * SR)
-        if a >= n or a < 0: continue
-        ln = min(n - a, int(2.5 * SR)); tk = np.arange(ln) / SR
-        note = (np.sin(2 * np.pi * f(m) * tk) + 0.35 * np.sin(4 * np.pi * f(m) * tk) + 0.1 * np.sin(6 * np.pi * f(m) * tk)) * np.exp(-tk * 2.2) * np.clip(tk / 0.005, 0, 1)
-        pan = 0.5 + 0.3 * np.sin(k)
-        music[a:a + ln, 0] += 0.09 * note * (1 - pan) * 2; music[a:a + ln, 1] += 0.09 * note * pan * 2
-# простая «реверберация»
-for dly, g in ((0.11, 0.35), (0.23, 0.25), (0.37, 0.18)):
+prog = [[50, 57, 62, 65], [46, 53, 58, 62], [43, 50, 55, 58], [45, 52, 57, 61]]   # Dm - Bb - Gm - A (тихо, задумчиво)
+bar = 6.4
+for i in range(int(DUR / bar) + 2):
+    ch = prog[i % 4]; s0 = i * bar - 0.8
+    seg = (t >= s0) & (t < s0 + bar + 1.6); tt = t[seg] - s0
+    env = np.clip(tt / 1.6, 0, 1) * np.clip((bar + 1.6 - tt) / 1.6, 0, 1)
+    for j, m in enumerate(ch):
+        for d, pan in ((-0.002, 0.3), (0.002, 0.7)):
+            tone = np.sin(2 * np.pi * f(m) * (1 + d) * tt + j) * (1 + 0.25 * np.sin(2 * np.pi * 0.2 * tt + j))
+            music[seg, 0] += 0.05 * env * tone * (1 - pan); music[seg, 1] += 0.05 * env * tone * pan
+    for k, m in enumerate((ch[3] + 12, ch[2] + 12)):     # две редкие мягкие ноты на аккорд
+        a = int((s0 + 0.8 + k * bar / 2) * SR)
+        if 0 <= a < n:
+            ln = min(n - a, int(3.5 * SR)); tk = np.arange(ln) / SR
+            nt = (np.sin(2 * np.pi * f(m) * tk) + 0.2 * np.sin(4 * np.pi * f(m) * tk)) * np.exp(-tk * 1.3) * np.clip(tk / 0.02, 0, 1)
+            music[a:a + ln] += 0.05 * nt[:, None]
+for dly, g in ((0.13, 0.4), (0.29, 0.3), (0.47, 0.22), (0.71, 0.15)):   # «зал»
     d = int(dly * SR); music[d:, 0] += g * music[:-d, 1]; music[d:, 1] += g * music[:-d, 0]
-fade = np.clip(t / 1.5, 0, 1) * np.clip((dur - t) / 2.0, 0, 1)
-music *= fade[:, None]
+music *= (np.clip(t / 2.5, 0, 1) * np.clip((DUR - t) / 2.5, 0, 1))[:, None]
+music *= 0.5 / max(1e-6, np.abs(music).max())
+
+# ---------- звуки ----------
 sfx = np.zeros((n, 2))
-def put(x, at, vol):
-    a = int(at * SR); b = min(n, a + len(x))
-    if a < n: sfx[a:b] += vol * (x[:b - a] if x.ndim == 2 else np.stack([x[:b - a]] * 2, 1))
-for at in wh:   # вжух: шум с фильтром, нарастание и спад, начинается за 0.25 с до перебивки
-    ln = int(0.6 * SR); tk = np.arange(ln) / SR; w = rng.standard_normal(ln)
-    env = np.exp(-((tk - 0.25) / 0.12) ** 2)
-    for k in range(1, ln): w[k] = 0.85 * w[k - 1] + 0.15 * w[k]
-    put(w * env / np.abs(w).max(), at - 0.25, 0.45)
-for at in hits:  # мягкий кинематографичный удар
-    ln = int(1.4 * SR); tk = np.arange(ln) / SR
-    x = np.sin(2 * np.pi * (55 + 60 * np.exp(-tk * 18)) * tk) * np.exp(-tk * 3.2)
-    nz = rng.standard_normal(ln) * np.exp(-tk * 30) * 0.25
-    put((x + nz) / 1.2, at, 0.55)
-for at in shine:  # блеск: высокие колокольчики
-    ln = int(1.5 * SR); tk = np.arange(ln) / SR
-    x = sum(np.sin(2 * np.pi * fr * tk) * np.exp(-tk * dk) for fr, dk in ((2093, 3), (3136, 4), (4186, 5))) / 3
-    put(x * np.clip(tk / 0.003, 0, 1), at, 0.18)
+def put(x, at, vol, pan=0.5):
+    a = int(at * SR); x = x[:max(0, n - a)]
+    if a < 0: x = x[-a:]; a = 0
+    sfx[a:a + len(x), 0] += vol * x * (1 - pan) * 2 ** 0.5; sfx[a:a + len(x), 1] += vol * x * pan * 2 ** 0.5
+def fuk():               # «фук»: короткий мягкий выдох воздуха, ~0.22 с
+    ln = int(0.32 * SR); tk = np.arange(ln) / SR
+    x = lp(rng.standard_normal(ln), 0.18) - lp(rng.standard_normal(ln), 0.02) * 0.5
+    env = np.clip(tk / 0.03, 0, 1) * np.exp(-tk * 16)
+    return x * env / (np.abs(x * env).max() + 1e-9)
+def shuuh(rise):         # «шуух» перебивки: ниже, длиннее, с тёплым тоном (другой характер, чем «фук»)
+    ln = int(0.7 * SR); tk = np.arange(ln) / SR
+    x = lp(rng.standard_normal(ln), 0.05)
+    env = np.exp(-((tk - 0.42) / 0.16) ** 2) if rise else np.exp(-((tk - 0.12) / 0.14) ** 2)
+    tone = np.sin(2 * np.pi * (180 + (140 if rise else -60) * tk / 0.7) * tk) * 0.5
+    y = (x / (np.abs(x).max() + 1e-9) + tone) * env
+    return y / (np.abs(y).max() + 1e-9)
+for k in KEY: put(fuk(), k - 0.03, 0.16, 0.5 + 0.12 * rng.uniform(-1, 1))
+for a, b in BR:
+    put(shuuh(True), a - 0.42, 0.22)       # пик звука ровно в момент входа перебивки
+    put(shuuh(False), b - 0.12, 0.18)      # мягкий выдох на выходе
 for name, data in (('media/music.wav', music), ('media/sfx.wav', sfx)):
     d = np.clip(data, -1, 1); w = wave.open(name, 'wb'); w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR)
     w.writeframes((d * 32767).astype(np.int16).tobytes()); w.close()
-print('ok')
+print('ключевых слов (фук):', len(KEY), '| перебивок (шуух вход+выход):', len(BR))
