@@ -1,0 +1,14 @@
+{
+ "_": "start/dur: seconds in raw.mp4; out: length on screen (longer = slow motion); cx: crop centre at beat start and end, px in a 720-high frame",
+ "b1":  {"start":1.97,"dur":2.27,"out":2.75,"gamma":1.4,"contrast":1.1,"cx":[640,640]},
+ "b2":  {"start":69.05,"dur":1.7,"out":1.7,"gamma":1.0,"contrast":1.06,"cx":[665,665]},
+ "b3":  {"start":104.14,"dur":0.93,"out":1.4,"gamma":1.1,"contrast":1.05,"cx":[690,690]},
+ "b4":  {"start":78.15,"dur":1.4,"out":1.85,"gamma":1.0,"contrast":1.06,"cx":[965,835]},
+ "b5":  {"start":109.13,"dur":1.4,"out":2.0,"gamma":1.4,"contrast":1.1,"cx":[570,570]},
+ "b5b": {"start":36.2,"dur":1.8,"out":1.8,"gamma":0.97,"contrast":1.05,"cx":[770,770]},
+ "b7":  {"start":94.17,"dur":2.1,"out":2.4,"gamma":1.05,"contrast":1.06,"cx":[655,885]},
+ "b8":  {"start":118.36,"dur":2.0,"out":2.15,"gamma":1.0,"contrast":1.08,"cx":[900,900]},
+ "b8b": {"start":117.53,"dur":0.74,"out":1.0,"gamma":1.03,"contrast":1.06,"cx":[640,640]},
+ "b10": {"start":120.45,"dur":2.1,"out":2.1,"gamma":1.0,"contrast":1.05,"cx":[640,640]},
+ "b11": {"start":289.15,"dur":3.9,"out":3.9,"gamma":1.4,"contrast":1.1,"cx":[600,600]}
+}
