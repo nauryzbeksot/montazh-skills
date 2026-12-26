@@ -1,5 +1,5 @@
 const FPS=30,END=SEG[SEG.length-1][1];
-const M=x=>{let o=0;for(const[a,b]of SEG){if(x<a)return o;if(x<=b)return o+x-a;o+=b-a}return o+x-END};
+const M=x=>{let o=0;for(const[a,b,h=0]of SEG){if(x<a)return o;if(x<=b)return o+x-a;o+=b-a+h}return o+x-END};
 const DUR=M(END)+TAIL;
 S.forEach((s,j)=>{s.o=Math.round(M(s.t)*FPS)/FPS;document.body.insertAdjacentHTML('beforeend',`<div class="f" id="s${j}">${s.h}</div>`)});
 document.body.insertAdjacentHTML('beforeend','<div id="fk"></div>');

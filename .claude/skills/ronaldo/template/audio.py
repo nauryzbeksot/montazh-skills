@@ -6,9 +6,9 @@ def load(p,*a):
     return np.frombuffer(r,np.float32).copy()
 R='voice.wav' if os.path.exists('voice.wav') else 'raw.mp4'  # voice.wav: cleaned voice, same timing
 v=np.zeros(n);o=0.;fa=int(.012*SR)
-for a,b in I['seg']:
+for a,b,*h in I['seg']:   # optional third value: pause after the piece
     x=load(R,'-ss',str(a),'-t',str(b-a));x[:fa]*=np.linspace(0,1,fa);x[-fa:]*=np.linspace(1,0,fa)
-    p=int(o*SR);x=x[:n-p];v[p:p+len(x)]+=x;o+=b-a
+    p=int(o*SR);x=x[:n-p];v[p:p+len(x)]+=x;o+=b-a+sum(h)
 v*=.89/abs(v).max()
 S='sfx/'
 fx=np.zeros(n)
@@ -18,8 +18,8 @@ nm=lambda x:x/abs(x).max()
 wh,pp,th=[nm(load(S+f)) for f in('whoosh.wav','pop.wav','thud.wav')]
 pk=np.argmax(np.convolve(abs(wh),np.ones(2400),'same'))/SR
 for t,b in I['scenes'][1:]:
-    if b!='n':put(wh,t-pk,.20)
-for t in I['swipes']:put(wh,t+.05-pk,.13)
+    if b!='n':put(wh,t-pk,.08)
+for t in I['swipes']:put(wh,t+.05-pk,.05)
 for t,w in I['kw']:put(pp,t,.09)
 put(th,I['kw'][-1][0],.28);[put(th,t,.22) for t,b in I['scenes'] if b=='w']
 for t,d in I['dr']:   # pencil: band-passed noise with stroke wobble
