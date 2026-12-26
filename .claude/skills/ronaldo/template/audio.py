@@ -4,7 +4,7 @@ SR=48000;I=json.load(open('info.json'));D=I['dur'];n=int(D*SR);rng=np.random.def
 def load(p,*a):
     r=subprocess.run(['ffmpeg','-v','error',*a,'-i',p,'-ac','1','-ar',str(SR),'-f','f32le','-'],capture_output=True).stdout
     return np.frombuffer(r,np.float32).copy()
-R='raw.mp4'
+R='voice.wav' if os.path.exists('voice.wav') else 'raw.mp4'  # voice.wav: cleaned voice, same timing
 v=np.zeros(n);o=0.;fa=int(.012*SR)
 for a,b in I['seg']:
     x=load(R,'-ss',str(a),'-t',str(b-a));x[:fa]*=np.linspace(0,1,fa);x[-fa:]*=np.linspace(1,0,fa)

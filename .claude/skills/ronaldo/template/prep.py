@@ -17,18 +17,18 @@ def transcribe(a=None,b=None):
     subprocess.run(ff+cut+['-i','raw.mp4','-vf',f"fps=1/{step},scale=320:-1,drawtext=text='%{{pts\\:flt\\:{o}}}':fontcolor=yellow:fontsize=26:x=5:y=5,tile=6x9",'-frames:v','1','sheet.jpg'])
 def clips(bw=False):
     C={k:v for k,v in json.load(open('clips.json')).items() if k!='_'}
-    w,h=map(int,subprocess.run(['ffprobe','-v','error','-select_streams','v:0','-show_entries','stream=width,height','-of','csv=p=0','raw.mp4'],capture_output=True,text=True).stdout.strip().strip(',').split(',')[:2])
     shutil.rmtree('c',ignore_errors=True)
     def one(kv):
         n,v=kv; os.makedirs('c/'+n)
         k,sat=(v['contrast']+.1,0) if bw else (v['contrast'],1.12)
-        subprocess.run(ff+['-ss',str(v['start']),'-t',str(v['dur']),'-i','raw.mp4','-an','-vf',
-         f"setpts=(PTS-STARTPTS)*{v['out']/v['dur']},fps=30,hqdn3d=1.2:1.2:3:3,eq=contrast={k}:gamma={v['gamma']}:saturation={sat},scale=-2:1920:flags=lanczos+accurate_rnd+full_chroma_int:in_color_matrix=bt709:out_color_matrix=bt601:out_range=pc,unsharp=5:5:0.6:5:5:0,format=yuvj444p",
+        subprocess.run(ff+['-ss',str(v['start']),'-t',str(v['dur']),'-i',v.get('src','raw.mp4'),'-an','-vf',
+         (v['crop']+',' if v.get('crop') else '')+f"setpts=(PTS-STARTPTS)*{v['out']/v['dur']},{'minterpolate=fps=30:mi_mode=mci:mc_mode=aobmc:vsbmc=1' if v.get('smooth') else 'fps=30'},hqdn3d=1.2:1.2:3:3,eq=contrast={k}:gamma={v['gamma']}:saturation={sat},scale=-2:1920:flags=lanczos+accurate_rnd+full_chroma_int:in_color_matrix=bt709:out_color_matrix=bt601:out_range=pc,unsharp=5:5:0.6:5:5:0,format=yuvj444p",
          '-q:v','1','-qmin','1',f'c/{n}/%03d.jpg'],stderr=subprocess.DEVNULL)
-        return n,len(os.listdir('c/'+n))
+        f=sorted(os.listdir('c/'+n)); assert f,n
+        w,h=map(int,subprocess.run(['ffprobe','-v','error','-show_entries','stream=width,height','-of','csv=p=0',f'c/{n}/{f[0]}'],capture_output=True,text=True).stdout.strip().split(',')[:2])
+        return n,(len(f),w/h)
     with ThreadPoolExecutor(3) as p: N=dict(p.map(one,C.items()))
-    assert all(N.values()),N
-    open('clips.js','w').write(f"const ASPECT={w/h},N={json.dumps(N)},CX={json.dumps({k:v['cx'] for k,v in C.items()})};\n"); print(N)
+    open('clips.js','w').write(f"const ASPECT={json.dumps({k:v[1] for k,v in N.items()})},N={json.dumps({k:v[0] for k,v in N.items()})},CX={json.dumps({k:v['cx'] for k,v in C.items()})};\n"); print(N)
 if __name__=='__main__':
     if sys.argv[1]=='transcribe': transcribe(*sys.argv[2:4])
     else: clips('bw' in sys.argv)
