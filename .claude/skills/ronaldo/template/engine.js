@@ -17,9 +17,10 @@ el.querySelectorAll('.kw').forEach(e=>{const a=M(+e.dataset.t),z=pop(t-a+1/30);e
  if(e.classList.contains('fl')){const p=eo((t-a)/(+e.dataset.e-+e.dataset.t+.12))*118;e.style.backgroundImage=`linear-gradient(90deg,var(--acc) ${p-14}%,#fff ${p}%)`}});
 el.querySelectorAll('.dr').forEach(e=>{const[a,d]=e.dataset.d.split(',').map(Number),x=eo((t-M(a))/d);e.style.opacity=x>0?1:0;e.querySelectorAll('path,circle').forEach(p=>{p.setAttribute('pathLength',1);p.style.strokeDasharray='1 1.01';p.style.strokeDashoffset=1-x})});
 const ins=el.querySelector('.ins');if(ins)ins.style.transform=s.b=='n'?'':`scale(${lerp(1.16,1,eo(l/.25))})`;
+el.querySelectorAll('.bn').forEach(e=>{const x=eo((t-M(+e.dataset.t))/.28);e.style.transform=`translateX(${(1-x)*1100*+e.dataset.s}px)`});
 const ph=el.querySelector('.ph');if(ph){ph.style.transform=`translateY(${(1-eo(l/.35))*500}px) rotate(${(1-eo(l/.35))*5}deg)`;el.querySelector('.feed').style.transform=`translateY(${-1170*eo((t-M(+ph.dataset.t))/.3)}px)`;const y=(t-M(+ph.dataset.like));el.querySelector('.like').style.color=y>0?'var(--acc)':'#fff';el.querySelector('.like').style.transform=`scale(${y>0?pop(y+.05):1})`}
 el.querySelectorAll('.pp svg').forEach((e,q)=>e.style.transform=`scale(${pop(t-M(+e.parentNode.dataset.t)-q*.05)})`);
 const fk=document.getElementById('fk'),n=Math.round(l*FPS);fk.style.display=j>0&&s.b!='n'&&n<3?'block':'none';fk.style.opacity=[.85,.45,.7][n]||0;fk.style.backgroundPosition=`0 ${n*9}px`;
 if(j==S.length-1)el.style.opacity=1-cl((t-(DUR-.3))/.27);
 await Promise.all(w)};
-window.info={dur:DUR,scenes:S.map(s=>[s.o,s.b]),kw:[...document.querySelectorAll('.kw')].map(e=>[M(+e.dataset.t),e.textContent]),dr:[...document.querySelectorAll('.dr')].map(e=>{const[a,d]=e.dataset.d.split(',').map(Number);return[M(a),d]}),seg:SEG,swipes:[...document.querySelectorAll('.ph')].map(e=>M(+e.dataset.t))};
+window.info={dur:DUR,scenes:S.map(s=>[s.o,s.b]),kw:[...document.querySelectorAll('.kw')].map(e=>[M(+e.dataset.t),e.textContent]),dr:[...document.querySelectorAll('.dr')].map(e=>{const[a,d]=e.dataset.d.split(',').map(Number);return[M(a),d]}),seg:SEG,swipes:[...document.querySelectorAll('.ph,.bn')].map(e=>M(+e.dataset.t))};

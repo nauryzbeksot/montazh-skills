@@ -21,3 +21,7 @@ const under=(t,y=1660)=>`<svg class="dr" data-d="${t},.36" style="position:absol
 // phone feed: clip A, swipes to clip B at src time t, heart lights up at src time like
 const phone=(A,B,t,like)=>`<div class="ph" data-t="${t}" data-like="${like}"><div class="feed">${im(A,'left:0;top:0;width:640px;height:1170px',1170,640)}${im(B,'left:0;top:1170px;width:640px;height:1170px',1170,640,t)}</div><div class="phs"></div><div class="top"><span>‹</span><b>Reels</b><span>◎</span></div>
 <div class="side"><div class="like">♥<s>12K</s></div><div><svg width="46" height="46" viewBox="0 0 46 46" fill="none" stroke="#fff" stroke-width="4"><path d="M23 5a18 18 0 1 1-9 33l-9 3 3-9A18 18 0 0 1 23 5z"/></svg><s>348</s></div><div>➤<s>96</s></div><div>⋯</div></div><div class="usr"><em></em>username <u>Follow</u></div><div class="cap"></div><div class="cap" style="width:220px;bottom:44px"></div></div>`;
+// video seen through giant letters, footage inside the word
+const cut=(n,w,s,y,h)=>`<div class="ins"><div class="im cut" data-from="" data-n="${n}" data-h="${h}" data-w="1080" style="left:0;top:${y}px;width:1080px;height:${h}px;font-size:${s}px;line-height:${h}px">${w}</div></div>`;
+// three bands that slide in from alternating sides at src times [t1,t2,t3]
+const bands=(a,ts,y=150,h=430)=>a.map((n,q)=>`<div class="bn" data-t="${ts[q]}" data-s="${q%2?1:-1}" style="position:absolute;left:0;top:${y+q*(h+18)}px;width:1080px;height:${h}px;overflow:hidden">${im(n,`left:0;top:${(h-600)/2}px;width:1080px;height:600px`,600,1080)}</div>`).join('');
