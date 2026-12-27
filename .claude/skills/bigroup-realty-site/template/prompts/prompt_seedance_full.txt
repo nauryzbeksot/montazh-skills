@@ -1,0 +1,33 @@
+Restyle this video into a photorealistic real estate film of a luxury residential complex in Astana, Kazakhstan. Architectural visualization quality, shot on a cinema camera with a smooth gimbal and drone.
+
+Keep EXACTLY the same camera movement, framing, building shapes, room layout, wall positions and furniture positions as the source video. One continuous shot: no cuts, do not add or remove objects, do not change the camera path.
+
+Exterior: modern city of Astana, white residential tower with a grid facade and large dark windows, warm bronze accent strip, landscaped courtyard, tidy streets with trees, clear sky, golden hour light. At the end the sky turns into a deep blue night and the city lights come on.
+
+Interior, lived-in but tidy, real materials with natural imperfections:
+- warm cream walls in smooth plaster, light natural oak wide-plank floor with subtle sheen
+- TV wall with vertical walnut slats, large black TV, low walnut console
+- walnut shelves styled like a designer home: real hardcover books with printed spines, titles and small logos, slightly rounded soft spine edges, varied heights and colors, some leaning, some stacked horizontally, a few ceramic vases with dry branches, a small framed art print
+- off-white boucle sofa and armchairs with soft throw pillows and a folded linen blanket, round travertine coffee table with a coffee-table book and a small ceramic cup
+- kitchen: greige cabinets, natural stone island, brass pendant lights, a bowl of fruit, a few glasses and a cutting board
+- bedroom: upholstered bed with crisp natural linen, slightly wrinkled, bedside lamps glowing warm, a book on the nightstand
+- bathroom: soft beige marble, freestanding white bathtub, floating walnut vanity, folded towels
+- children's playground in the courtyard: wooden play towers with blue roofs, slide, swings, soft rubber surface, green trees
+
+A real Kazakh family lives here, natural and relaxed, at the exact positions of the figures in the source video:
+- the father in a navy knit sweater sits on the sofa watching TV
+- the mother in a cream blouse stands at the kitchen counter behind the island, preparing food, slicing vegetables
+- on the playground a boy in an orange jacket stands near the slide and a little girl in a yellow jacket sits on the swing
+People realism (very important):
+- real human faces like in a high-end live-action commercial: correct anatomy, two symmetrical eyes, natural nose and lips, natural skin texture with pores, no plastic or waxy skin, no cartoon or doll look
+- each person keeps the SAME face, hairstyle, clothing and body for the whole video: no morphing, no melting, no flickering or changing faces between frames, no face distortion when the camera moves past
+- correct hands with five fingers, natural grip on the knife and vegetables, no extra limbs, no merged bodies, people never blend into furniture
+- realistic proportions: adults of normal height, children about 6-8 years old
+- calm, subtle movement only: the father slightly turns his head and smiles, the mother slices slowly, the boy steps toward the slide, the girl swings gently; no fast motion
+- faces are seen naturally at a distance or in soft profile, not staring into the camera
+
+No plants or trees inside the apartment. Outdoors the camera flies clear above the courtyard trees, never through them.
+
+Lighting: warm golden-hour sunlight through floor-to-ceiling windows, soft realistic shadows, gentle reflections on floors and glass, calm cinematic mood.
+
+Style: photorealistic, natural colors, fine detail, stable geometry, no flicker, no warping, no extra people besides the family, no text overlays, no logos, no watermarks.

@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Планировка — Atlant Unique</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#040e27; --blue:#3152df; --glass:rgba(16,28,62,.72); --line:rgba(255,255,255,.14); }
+  * { box-sizing:border-box; }
+  html, body { margin:0; height:100%; overflow:hidden; background:var(--bg); color:#fff; font-family:Inter, system-ui, sans-serif; -webkit-font-smoothing:antialiased; }
+
+  header { position:fixed; top:0; left:0; right:0; display:flex; align-items:center; gap:28px; padding:28px 44px; z-index:5; }
+  .logo { font:500 28px 'Cormorant Garamond', serif; letter-spacing:.32em; white-space:nowrap; }
+  .back { color:rgba(255,255,255,.85); text-decoration:none; font-size:15px; font-weight:500; }
+  .back:hover { color:#fff; }
+  .cta { margin-left:auto; height:46px; padding:0 26px; border-radius:999px; border:0; background:var(--blue); color:#fff; font:600 15px Inter, sans-serif; cursor:pointer; }
+  .cta:hover { background:#2541b8; }
+  .recbtn { margin-left:auto; height:46px; padding:0 22px; border-radius:999px; border:1px solid rgba(255,255,255,.35); background:rgba(255,255,255,.06); color:#fff; font:600 14px Inter, sans-serif; cursor:pointer; }
+  .recbtn:hover { background:rgba(255,255,255,.16); }
+  .recbtn + .cta { margin-left:0; }
+  body.rec .cta { margin-left:auto; }
+  body.rec .recbtn { display:none; }
+  body.rec, body.rec * { cursor:none !important; }
+  body.rec .plan.anim { transition:transform 2.6s cubic-bezier(.45,0,.2,1); }
+  body.rec .room span { transition:opacity .8s; }
+  body::after { content:''; position:fixed; inset:0; z-index:50; background:#05070b; opacity:0; pointer-events:none; transition:opacity 1.6s ease; }
+  body.fadein::after { opacity:1; transition:none; }
+
+  /* the plan: zoom with the wheel, drag to move */
+  .view { position:fixed; left:28px; top:104px; bottom:28px; right:400px; overflow:hidden; cursor:grab; border-radius:28px; }
+  .view.drag { cursor:grabbing; }
+  .plan { position:absolute; left:50%; top:52%; transform-origin:0 0; will-change:transform; }
+  .plan.anim { transition:transform .9s cubic-bezier(.65,0,.35,1); }
+  .plan img { display:block; width:100%; height:100%; user-select:none; -webkit-user-drag:none; pointer-events:none; }
+  .room { position:absolute; border-radius:18px; cursor:pointer; transition:background .25s, box-shadow .25s; }
+  .room span { position:absolute; left:50%; top:-14px; transform:translate(-50%, -100%); padding:7px 14px; border-radius:999px; background:rgba(255,255,255,.95); color:#111; font:600 13px Inter, sans-serif; white-space:nowrap; opacity:0; transition:opacity .25s; pointer-events:none; }
+  .room:hover, .room.on { background:rgba(255,255,255,.07); box-shadow:inset 0 0 0 2px rgba(255,255,255,.55); }
+  .room:hover span, .room.on span { opacity:1; }
+  /* clean 3D view: no frames, no labels, rooms are not clickable on the picture */
+  .room, .room:hover, .room.on { background:none !important; box-shadow:none !important; pointer-events:none; }
+  .room span { display:none !important; }
+
+  .card { position:fixed; right:40px; top:104px; max-height:calc(100vh - 132px); overflow:auto; scrollbar-width:none; width:330px; padding:26px; z-index:5;
+    background:var(--glass); backdrop-filter:blur(20px); -webkit-backdrop-filter:blur(20px); border:1px solid var(--line); border-radius:26px; }
+  .k { font-size:11px; font-weight:600; letter-spacing:.24em; text-transform:uppercase; opacity:.7; }
+  .card h2 { margin:8px 0 16px; font:500 42px/1 'Cormorant Garamond', serif; }
+  .stats { display:flex; gap:26px; }
+  .stats small { display:block; font-size:10px; font-weight:600; letter-spacing:.2em; text-transform:uppercase; opacity:.55; margin-bottom:4px; }
+  .stats b { font:500 28px/1 'Cormorant Garamond', serif; }
+  .price { margin:18px 0 16px; padding:14px 18px; border-radius:18px; background:rgba(255,255,255,.08); }
+  .price b { display:block; font-size:22px; font-weight:600; }
+  .price span { font-size:12px; opacity:.7; }
+  .rooms button { display:flex; justify-content:space-between; width:100%; padding:11px 4px; border:0; border-top:1px solid var(--line); background:none; color:#fff; font:500 14px Inter, sans-serif; cursor:pointer; text-align:left; }
+  .rooms button:hover, .rooms button.on { color:#a9bbff; }
+  .btn { display:flex; align-items:center; justify-content:center; width:100%; height:48px; margin-top:10px; border-radius:999px; border:0; font:600 14px Inter, sans-serif; cursor:pointer; text-decoration:none; }
+  .btn.white { background:#fff; color:#111; margin-top:16px; }
+  .btn.blue { background:var(--blue); color:#fff; }
+  .btn.blue:hover { background:#2541b8; }
+
+  .contact { position:fixed; right:390px; top:50%; transform:translateY(-50%); width:300px; padding:24px; z-index:6; display:none;
+    background:var(--glass); backdrop-filter:blur(20px); -webkit-backdrop-filter:blur(20px); border:1px solid var(--line); border-radius:26px; }
+  .contact.open { display:block; }
+  .contact h3 { margin:0 0 4px; font:500 30px 'Cormorant Garamond', serif; }
+  .contact .ph { font-size:22px; font-weight:600; margin:8px 0 4px; }
+  .contact .mu { font-size:12px; opacity:.7; margin-bottom:6px; }
+  .contact .x { position:absolute; top:14px; right:14px; width:30px; height:30px; border-radius:50%; border:0; background:rgba(255,255,255,.12); color:#fff; cursor:pointer; }
+
+  @media (max-width: 900px) {
+    .view { left:10px; right:10px; top:80px; bottom:300px; } .card { top:auto; bottom:14px; right:14px; left:14px; width:auto; transform:none; padding:18px; }
+    .card h2 { font-size:32px; } .rooms { display:none; } .contact { right:14px; left:14px; width:auto; }
+    header { padding:18px; } .logo { font-size:20px; }
+  }
+  .demo-note { position:fixed; right:24px; bottom:10px; z-index:4; font:400 11px Inter, sans-serif; color:rgba(255,255,255,.45); pointer-events:none; }
+  body.rec .demo-note { display:none; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">ATLANT UNIQUE</div>
+  <a class="back" href="../">← Видео-тур</a>
+  <button class="recbtn" id="recbtn">▶ Режим съёмки</button>
+  <button class="cta" data-c>Консультация</button>
+</header>
+
+<div class="view" id="view">
+  <div class="plan" id="plan">
+    <img src="plan.jpg" alt="Планировка квартиры A">
+    <!-- room areas, in % of the picture -->
+    <div class="room" data-r="bath"    style="left:18.6%; top:15.6%; width:20.6%; height:15.6%"><span>Ванная</span></div>
+    <div class="room" data-r="bedroom" style="left:8.2%;  top:40%;   width:19%;   height:39%"><span>Спальня</span></div>
+    <div class="room" data-r="living"  style="left:31.8%; top:40%;   width:35%;   height:39%"><span>Гостиная</span></div>
+    <div class="room" data-r="kitchen" style="left:68.3%; top:40%;   width:20.6%; height:39%"><span>Кухня с островом</span></div>
+  </div>
+</div>
+
+<aside class="card">
+  <div class="k">17 этаж · в продаже</div>
+  <h2>Квартира A</h2>
+  <div class="stats">
+    <div><small>Комнаты</small><b>3</b></div>
+    <div><small>Санузел</small><b>1</b></div>
+    <div><small>Площадь</small><b>119 м²</b></div>
+  </div>
+  <div class="price"><b>от 119 млн ₸</b><span>1 000 000 ₸ за м² · потолки 3,3 м</span></div>
+  <div class="rooms">
+    <button data-r="living">Гостиная <span>→</span></button>
+    <button data-r="kitchen">Кухня с островом <span>→</span></button>
+    <button data-r="bedroom">Спальня <span>→</span></button>
+    <button data-r="bath">Ванная <span>→</span></button>
+    <button data-r="all">Вся квартира <span>↺</span></button>
+  </div>
+  <a class="btn white" id="watch" href="../#living">Пройтись туда →</a>
+  <button class="btn blue" data-c>Записаться на консультацию</button>
+</aside>
+
+<div class="contact" id="contact">
+  <button class="x" aria-label="Закрыть">✕</button>
+  <h3>Консультация</h3>
+  <div class="ph" id="phone"></div>
+  <div class="mu">Отдел продаж · ежедневно 9:00–21:00</div>
+  <a class="btn blue" id="wa" href="#" target="_blank" rel="noopener">Написать в WhatsApp</a>
+</div>
+
+<div class="demo-note">Концепт-демо · не официальный сайт застройщика · визуализация создана ИИ</div>
+<script>
+  const PHONE = '+7 777 000 00 00';   // real sales number goes here
+  document.getElementById('phone').textContent = PHONE;
+  document.getElementById('wa').href = 'https://wa.me/' + PHONE.replace(/\D/g, '');
+
+  const view = document.getElementById('view'), plan = document.getElementById('plan');
+  const AR = 2752 / 1536;
+  let W = 0, H = 0, s = 1, x = 0, y = 0;     // base size of the plan, zoom, offset
+
+  function fit() {
+    const vw = view.clientWidth, vh = view.clientHeight;
+    W = Math.min(vw * 0.96, (vh - 120) * AR); H = W / AR;
+    plan.style.width = W + 'px'; plan.style.height = H + 'px';
+    plan.style.marginLeft = -W / 2 + 'px'; plan.style.marginTop = -H / 2 + 'px';
+  }
+  const apply = () => plan.style.transform = `translate(${x}px, ${y}px) scale(${s})`;
+  addEventListener('resize', () => { fit(); apply(); }); fit(); apply();
+
+  // wheel = zoom towards the cursor
+  view.addEventListener('wheel', e => {
+    e.preventDefault(); plan.classList.remove('anim');
+    const r = view.getBoundingClientRect();
+    const cx = e.clientX - r.left - r.width / 2 + W / 2, cy = e.clientY - r.top - r.height * 0.52 + H / 2;
+    const ns = Math.min(4, Math.max(1, s * Math.exp(-e.deltaY * 0.0015)));
+    x = cx - (cx - x) * ns / s; y = cy - (cy - y) * ns / s; s = ns;
+    if (s === 1) { x = 0; y = 0; }
+    apply();
+  }, { passive: false });
+
+  // drag = move
+  let drag = null;
+  view.addEventListener('pointerdown', e => { if (e.target.closest('.room')) return; drag = { px: e.clientX, py: e.clientY, x, y }; view.classList.add('drag'); plan.classList.remove('anim'); });
+  addEventListener('pointermove', e => { if (!drag) return; x = drag.x + e.clientX - drag.px; y = drag.y + e.clientY - drag.py; apply(); });
+  addEventListener('pointerup', () => { drag = null; view.classList.remove('drag'); });
+
+  // rooms: click = smooth zoom into the room
+  const VIDEO = { living: 'living', kitchen: 'kitchen', bedroom: 'bedroom', bath: 'bath', all: 'living' };
+  function focusRoom(name) {
+    plan.classList.add('anim');
+    document.querySelectorAll('[data-r]').forEach(el => el.classList.toggle('on', el.dataset.r === name));
+    document.getElementById('watch').href = '../#' + VIDEO[name];
+    if (name === 'all') { s = 1; x = 0; y = 0; return apply(); }
+    const el = plan.querySelector(`.room[data-r="${name}"]`);
+    const rx = el.offsetLeft + el.offsetWidth / 2, ry = el.offsetTop + el.offsetHeight / 2;
+    s = Math.min(3, 0.8 * Math.min(W / el.offsetWidth, H / el.offsetHeight));
+    x = W / 2 - rx * s; y = H / 2 - ry * s;
+    apply();
+  }
+  document.querySelectorAll('.room, .rooms button').forEach(el => el.addEventListener('click', () => focusRoom(el.dataset.r)));
+  plan.addEventListener('transitionend', () => plan.classList.remove('anim'));
+
+  // consultation
+  const contact = document.getElementById('contact');
+  document.querySelectorAll('[data-c]').forEach(b => b.onclick = () => contact.classList.toggle('open'));
+  contact.querySelector('.x').onclick = () => contact.classList.remove('open');
+  addEventListener('keydown', e => { if (e.key === 'Escape') { contact.classList.remove('open'); focusRoom('all'); } });
+
+  // recording mode: shows every room by itself, then the consultation card (?rec=1 or the button)
+  let show = [];
+  function stopShow() { show.forEach(clearTimeout); show = []; document.body.classList.remove('rec'); }
+  function startShow() {
+    stopShow(); document.body.classList.add('rec'); contact.classList.remove('open'); focusRoom('all');
+    const steps = [['living', 1800], ['kitchen', 6300], ['bedroom', 10800], ['bath', 15300], ['all', 19800]];
+    steps.forEach(([r, t]) => show.push(setTimeout(() => focusRoom(r), t)));
+    show.push(setTimeout(() => contact.classList.add('open'), 22800));
+    show.push(setTimeout(() => document.body.classList.remove('rec'), 27000));
+  }
+  document.getElementById('recbtn').addEventListener('click', e => { e.stopPropagation(); startShow(); });
+  ['wheel', 'keydown', 'pointerdown'].forEach(ev => addEventListener(ev, e => { if (show.length && !e.target.closest('#recbtn')) stopShow(); }, { passive: true }));
+  if (new URLSearchParams(location.search).has('rec')) { document.body.classList.add('fadein'); requestAnimationFrame(() => requestAnimationFrame(() => document.body.classList.remove('fadein'))); history.replaceState(null, '', location.pathname); addEventListener('load', startShow); }
+</script>
+</body>
+</html>

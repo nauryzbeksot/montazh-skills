@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atlant Unique — Астана</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root { --blue:#3152df; --glass:rgba(22,26,34,.42); --line:rgba(255,255,255,.16); }
+  * { box-sizing:border-box; }
+  html, body { margin:0; background:#0b0d12; color:#fff; font-family:Inter, system-ui, sans-serif; -webkit-font-smoothing:antialiased; scrollbar-width:none; }
+  body::-webkit-scrollbar { display:none; }
+  #spacer { width:1px; }
+  .stage { position:fixed; inset:0; }
+  .stage video { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; visibility:hidden; }
+  .stage video.on { visibility:visible; }
+  .shade { position:fixed; inset:0; pointer-events:none;
+    background: linear-gradient(180deg, rgba(8,10,14,.45) 0%, rgba(8,10,14,0) 22%),
+                linear-gradient(0deg, rgba(8,10,14,.7) 0%, rgba(8,10,14,0) 40%); }
+
+  .glass { background:var(--glass); backdrop-filter:blur(22px) saturate(140%); -webkit-backdrop-filter:blur(22px) saturate(140%); border:1px solid var(--line); border-radius:24px; }
+
+  header { position:fixed; top:0; left:0; right:0; display:flex; align-items:center; gap:44px; padding:30px 48px; z-index:5; }
+  .logo { font-family:'Cormorant Garamond', serif; font-weight:500; font-size:30px; letter-spacing:.32em; white-space:nowrap; }
+  nav { display:flex; gap:28px; font-size:15px; font-weight:500; }
+  nav a, nav button { background:none; border:0; color:rgba(255,255,255,.88); font:inherit; cursor:pointer; padding:4px 0; text-decoration:none; }
+  nav a:hover, nav button:hover { color:#fff; }
+  .cta { margin-left:auto; height:46px; padding:0 26px; border-radius:999px; border:0; background:var(--blue); color:#fff; font:600 15px Inter, sans-serif; cursor:pointer; white-space:nowrap; }
+  .cta:hover { background:#2541b8; }
+
+  .views { position:fixed; right:40px; top:50%; transform:translateY(-50%); width:176px; padding:8px; z-index:5; border-radius:22px; background:rgba(22,26,34,.30); }
+  .views h3, .view img { display:none; }
+  .view { display:flex; align-items:center; gap:10px; width:100%; height:34px; padding:0 12px; border-radius:999px; border:0; background:none; color:rgba(255,255,255,.72); font:500 13px Inter, sans-serif; text-align:left; cursor:pointer; transition:background .25s, color .25s; }
+  .view::before { content:''; width:5px; height:5px; border-radius:50%; background:currentColor; opacity:.6; flex:none; }
+  .view:hover { color:#fff; }
+  .view.on { background:rgba(255,255,255,.16); color:#fff; font-weight:600; }
+  .view.on::before { opacity:1; }
+  .planbtn { display:flex; align-items:center; justify-content:center; gap:6px; margin-top:6px; height:36px; border-radius:999px; background:#fff; color:#111; text-decoration:none; font:600 13px Inter, sans-serif; }
+  .planbtn:hover { background:#e9ecf5; }
+
+  .caption { position:fixed; left:52px; bottom:58px; z-index:4; max-width:calc(100vw - 300px); }
+  .price { display:inline-block; margin-top:18px; padding:12px 20px; border-radius:999px; background:rgba(22,26,34,.42); backdrop-filter:blur(18px); -webkit-backdrop-filter:blur(18px); border:1px solid var(--line); font-size:15px; font-weight:600; }
+  @media (max-height: 820px) { .title { font-size:60px; } }
+  .kicker { font-size:13px; letter-spacing:.3em; text-transform:uppercase; color:rgba(255,255,255,.85); margin-bottom:12px; }
+  .title { font-family:'Cormorant Garamond', serif; font-weight:400; font-size:78px; line-height:1; margin:0 0 12px; }
+  .sub { font-size:15px; color:rgba(255,255,255,.82); }
+  .caption > * { transition:opacity .45s ease, transform .45s ease; }
+  .caption.fade > * { opacity:0; transform:translateY(8px); }
+
+  .facts { position:fixed; right:48px; bottom:48px; display:flex; gap:10px; z-index:4; }
+  .fact { padding:14px 20px; border-radius:20px; }
+  .fact b { display:block; font-size:19px; font-weight:600; white-space:nowrap; }
+  .fact span { font-size:12px; color:rgba(255,255,255,.72); white-space:nowrap; }
+
+  .prog { position:fixed; left:52px; bottom:34px; width:240px; height:3px; background:rgba(255,255,255,.22); z-index:4; border-radius:3px; overflow:hidden; }
+  .prog i { display:block; height:100%; width:0; background:#fff; border-radius:3px; }
+  .hint { position:fixed; left:50%; bottom:40px; transform:translateX(-50%); z-index:4; padding:11px 20px; border-radius:999px; font-size:13px; font-weight:500; letter-spacing:.04em; white-space:nowrap; transition:opacity .6s; }
+
+  .panel { position:fixed; z-index:8; top:108px; left:48px; width:380px; padding:26px; opacity:0; transform:translateY(-6px); pointer-events:none; transition:opacity .3s ease, transform .3s ease; }
+  .panel.open { opacity:1; transform:none; pointer-events:auto; }
+  .panel h4 { margin:0 0 14px; font-family:'Cormorant Garamond', serif; font-weight:500; font-size:32px; }
+  .panel .x { position:absolute; top:16px; right:16px; width:32px; height:32px; border-radius:50%; border:0; background:rgba(255,255,255,.12); color:#fff; font-size:15px; cursor:pointer; }
+  .row { display:flex; justify-content:space-between; align-items:baseline; gap:12px; padding:12px 0; border-bottom:1px solid var(--line); font-size:15px; }
+  .row:last-of-type { border-bottom:0; }
+  .row span { color:rgba(255,255,255,.7); }
+  .row b { font-weight:600; text-align:right; }
+  .big { font-size:26px; font-weight:600; margin:2px 0 6px; }
+  .muted { color:rgba(255,255,255,.72); font-size:14px; line-height:1.5; margin:0 0 16px; }
+  .pbtn { display:flex; align-items:center; justify-content:center; height:50px; border-radius:999px; font:600 15px Inter, sans-serif; border:0; cursor:pointer; width:100%; text-decoration:none; }
+  .pbtn.blue { background:var(--blue); color:#fff; }
+  .pbtn.white { background:#fff; color:#111; margin-top:10px; }
+  form { display:grid; gap:10px; margin-top:12px; }
+  form input { height:50px; border-radius:16px; border:1px solid var(--line); background:rgba(255,255,255,.08); color:#fff; padding:0 16px; font:500 15px Inter, sans-serif; outline:none; }
+  form input::placeholder { color:rgba(255,255,255,.55); }
+  .ok { display:none; font-size:14px; color:rgba(255,255,255,.85); padding:6px 2px 0; }
+
+  /* recording mode: clean frame, no hints, no cursor */
+  body.rec .hint, body.rec .recbtn { display:none; }
+  .recbtn { margin-left:auto; height:46px; padding:0 22px; border-radius:999px; border:1px solid rgba(255,255,255,.35); background:rgba(22,26,34,.35); backdrop-filter:blur(18px); -webkit-backdrop-filter:blur(18px); color:#fff; font:600 14px Inter, sans-serif; cursor:pointer; white-space:nowrap; }
+  .recbtn:hover { background:rgba(255,255,255,.16); }
+  .recbtn + .cta { margin-left:0; }
+  body.rec .cta { margin-left:auto; }
+  body.rec .cta { margin-left:auto; }
+  body.rec, body.rec * { cursor:none !important; }
+  /* calmer, smaller titles while recording */
+  body.rec .title { font-size:58px; }
+  body.rec .kicker { font-size:11px; margin-bottom:10px; }
+  body.rec .sub { font-size:14px; }
+  body.rec .price { font-size:13px; padding:10px 16px; margin-top:14px; }
+  body.rec .caption > * { transition:opacity 1s ease, transform 1s ease; }
+  body.rec .views { transform:translateY(-50%) scale(.88); transform-origin:right center; opacity:.85; }
+  body.rec .prog { display:none; }
+  /* soft ending of the auto-show */
+  .stage { transition:transform 9s cubic-bezier(.2,.6,.3,1), filter 3s ease; }
+  body.outro .stage { transform:scale(1.07) translateY(-1.5%); filter:brightness(.72); }
+  body.outro .panel { transition:opacity 1.2s ease, transform 1.2s ease; }
+  body.outro .caption, body.outro .views, body.outro .speed { opacity:0; transition:opacity 1.4s ease; }
+  body::after { content:''; position:fixed; inset:0; z-index:50; background:#05070b; opacity:0; pointer-events:none; transition:opacity 1.3s ease; }
+  body.fadeout::after { opacity:1; }
+  .speed { position:fixed; left:50%; bottom:28px; transform:translateX(-50%); z-index:6; display:none; gap:4px; padding:5px; border-radius:999px; background:rgba(22,26,34,.35); backdrop-filter:blur(18px); -webkit-backdrop-filter:blur(18px); border:1px solid rgba(255,255,255,.18); opacity:.35; transition:opacity .4s; }
+  .speed:hover { opacity:1; }
+  body.rec .speed { display:flex; }
+  .speed button { height:30px; min-width:46px; padding:0 12px; border:0; border-radius:999px; background:transparent; color:#fff; font:600 13px Inter, sans-serif; cursor:pointer !important; }
+  .speed button.on { background:#fff; color:#111; }
+  body.rec .speed, body.rec .speed * { cursor:pointer !important; }
+
+  @media (max-width: 1100px) { .title { font-size:56px; } }
+  @media (max-width: 700px) {
+    header { padding:20px; } .logo { font-size:22px; } .cta { height:40px; padding:0 16px; font-size:14px; }
+    .views { left:14px; right:14px; top:auto; bottom:140px; width:auto; padding:10px; }
+    .views h3, .view { display:none; } .planbtn { margin-top:0; }
+    .caption { left:20px; bottom:52px; max-width:90vw; } .title { font-size:42px; }
+    .panel { left:14px; right:14px; width:auto; top:78px; }
+    .prog { left:20px; bottom:30px; } .hint { display:none; }
+  }
+  .demo-note { position:fixed; right:24px; bottom:10px; z-index:4; font:400 11px Inter, sans-serif; color:rgba(255,255,255,.45); pointer-events:none; }
+  body.rec .demo-note { display:none; }
+</style>
+</head>
+<body>
+<div id="spacer"></div>
+
+<div class="stage">
+
+</div>
+<div class="shade"></div>
+
+<header>
+  <div class="logo">ATLANT UNIQUE</div>
+  <button class="recbtn" id="recbtn">▶ Режим съёмки</button>
+  <button class="cta" data-p="pContact">Консультация</button>
+</header>
+
+<aside class="views glass" id="views">
+  <h3>Выберите вид</h3>
+  <div id="list"></div>
+  <a class="planbtn" href="plan/">Планировка →</a>
+</aside>
+
+<div class="caption" id="caption">
+  <div class="kicker" id="kicker">Бизнес+ · Левый берег · Астана</div>
+  <h1 class="title" id="title">Над Астаной</h1>
+  <div class="sub" id="sub">Вид на Байтерек и мечеть</div>
+  <div class="price">от 1 000 000 ₸ за м² · квартиры 58–191 м²</div>
+</div>
+
+<div class="prog"><i id="prog"></i></div>
+<div class="speed" id="speed"><button data-k="0.5">0.5×</button><button data-k="1">1×</button><button data-k="2">2×</button><button data-k="3">3×</button><button data-k="6">6×</button></div>
+
+<div class="panel glass" id="pContact">
+  <button class="x" aria-label="Закрыть">✕</button>
+  <h4>Консультация</h4>
+  <div class="big" id="phone"></div>
+  <p class="muted">Отдел продаж · ежедневно 9:00–21:00</p>
+  <a class="pbtn blue" id="wa" href="#" target="_blank" rel="noopener">Написать в WhatsApp</a>
+  <form id="form">
+    <input placeholder="Ваше имя" required>
+    <input placeholder="Телефон" required inputmode="tel">
+    <button class="pbtn white" type="submit">Перезвоните мне</button>
+    <div class="ok" id="ok">Спасибо! Это демо-версия — заявка никуда не отправлена.</div>
+  </form>
+</div>
+
+<div class="demo-note">Концепт-демо · не официальный сайт застройщика · визуализация создана ИИ</div>
+<script>
+  // ---- contacts (set the real sales number here) ----
+  const PHONE = '+7 777 000 00 00';
+  document.getElementById('phone').textContent = PHONE;
+  document.getElementById('wa').href = 'https://wa.me/' + PHONE.replace(/\D/g, '');
+
+  // ---- video: the AI tour at 60 fps in six 5-second parts, scrubbed by the mouse ----
+  const DUR = 29.63, PLEN = 5;
+  const stage = document.querySelector('.stage');
+  const PARTS = [0, 1, 2, 3, 4, 5].map(i => {
+    const v = document.createElement('video'); v.muted = true; v.playsInline = true; v.preload = 'auto'; if (!i) v.className = 'on';
+    stage.appendChild(v); return { v, a: i * PLEN, d: Math.min(PLEN, DUR - i * PLEN), file: 's' + i + '.mp4' };
+  });
+  // load each part fully into memory, so any frame can be reached instantly (works on any hosting)
+  const ready = Promise.all(PARTS.map((p, i) => fetch(p.file).then(r => r.blob()).then(b => new Promise(res => { p.v.addEventListener('loadeddata', res, { once: true }); p.v.src = URL.createObjectURL(b); }))));
+  const SCENES = [
+    { id:'city',    a:0.0,  name:'Над Астаной',        sub:'Вид на Байтерек и мечеть',      k:'Бизнес+ · Левый берег · Астана', s:'Над Астаной' },
+    { id:'tower',   a:4.2,  name:'17 этаж',            sub:'Угловые панорамные окна',       k:'Atlant Unique · 21 этаж',        s:'17 этаж' },
+    { id:'living',  a:7.0,  name:'Гостиная',           sub:'Потолки 3,3 м',                 k:'Квартира A · 119 м²',            s:'Гостиная' },
+    { id:'kitchen', a:9.9,  name:'Кухня с островом',   sub:'Пространство для всей семьи',   k:'Квартира A · 119 м²',            s:'Кухня' },
+    { id:'living2', a:12.0, name:'Панорамные окна',    sub:'Гостиная с видом на город',     k:'Квартира A · 119 м²',            s:'', hidden:true, hl:2 },
+    { id:'bedroom', a:13.6, name:'Спальня',            sub:'Тишина и вид на город',         k:'Квартира A · 119 м²',            s:'Спальня' },
+    { id:'bath',    a:16.1, name:'Ванная с окном',     sub:'Закат прямо из ванной',         k:'Квартира A · 119 м²',            s:'Ванная' },
+    { id:'yard',    a:20.3, name:'Приватный двор',     sub:'Без машин · детская площадка',  k:'Бизнес+ · Двор',                 s:'Двор' },
+    { id:'night',   a:25.8, name:'Ваш новый горизонт', sub:'Сдача 2026–2027',               k:'Atlant Unique · Астана',         s:'Вечер' },
+  ];
+
+  const list = document.getElementById('list');
+  SCENES.forEach((s, i) => {
+    if (s.hidden) return;
+    const b = document.createElement('button'); b.className = 'view'; b.dataset.i = i;
+    b.innerHTML = `<img src="th/${s.id}.jpg" alt=""><span>${s.s}</span>`;
+    b.onclick = () => goTo(s.a + 0.05); list.appendChild(b);
+  });
+
+  // scroll length: about 2.6 screen-heights of wheel per 10 s of video
+  const spacer = document.getElementById('spacer');
+  const PX_PER_SEC = () => innerHeight * 0.26;
+  const size = () => { spacer.style.height = (DUR * PX_PER_SEC() + innerHeight) + 'px'; };
+  addEventListener('resize', size); size();
+  const maxScroll = () => document.documentElement.scrollHeight - innerHeight;
+  const timeToY = t => t / DUR * maxScroll();
+  // clicking a room = walking there through the video (no jumps)
+  let walk = null;
+  const WALK_SPEED = 2.4;   // video seconds per real second
+  function goTo(t) { if (rec) stopRec(); closePanels(); walk = t; }
+
+  // ---- render loop ----
+  let T = 0, shown = 0, curScene = -1;
+  const capEl = document.getElementById('caption'), prog = document.getElementById('prog');
+  const partFor = t => Math.min(PARTS.length - 1, Math.max(0, Math.floor(t / PLEN)));
+  function setScene(i) {
+    if (i === curScene) return; curScene = i;
+    const s = SCENES[i]; capEl.classList.add('fade');
+    clearTimeout(setScene.t);
+    setScene.t = setTimeout(() => {
+      document.getElementById('kicker').textContent = s.k;
+      document.getElementById('title').textContent = s.name;
+      document.getElementById('sub').textContent = s.sub;
+      capEl.classList.remove('fade');
+    }, 380);
+    const hl = s.hl ?? i; document.querySelectorAll('.view').forEach(v => v.classList.toggle('on', +v.dataset.i === hl));
+  }
+
+  // keyboard: W / S (and arrows) move through the tour, R starts recording mode
+  const keys = {};
+  addEventListener('keydown', e => {
+    if (e.target.tagName === 'INPUT') return;
+    const sk = { Digit1: 0.5, Digit2: 1, Digit3: 2, Digit4: 3, Digit5: 6 }[e.code];
+    if (rec && sk) { setSpeed(sk); return; }   // 1-5 change the speed without stopping the show
+    keys[e.code] = true;
+    if (e.code === 'Escape') closePanels();
+    if (rec) stopRec();
+    walk = null;
+    if (['ArrowUp', 'ArrowDown', 'Space'].includes(e.code)) e.preventDefault();
+  });
+  // any wheel / touch takes control back from the recording mode
+  addEventListener('wheel', () => { if (rec) stopRec(); walk = null; }, { passive: true });
+  addEventListener('touchstart', () => { if (rec) stopRec(); }, { passive: true });
+  addEventListener('keyup', e => keys[e.code] = false);
+  addEventListener('blur', () => { for (const k in keys) keys[k] = false; });
+
+  // recording mode (only with ?rec=1): the whole site plays itself from start to end
+  let rec = null;
+  function stopRec() {
+    rec = null; document.body.classList.remove('rec');
+    PARTS.forEach(p => p.v.pause());
+    document.documentElement.style.scrollBehavior = 'auto'; scrollTo(0, timeToY(T));
+    history.replaceState(null, '', location.pathname);
+  }
+  // end of the auto-show: open the consultation card, then go on to the floor plan
+  function finale() {
+    const full = rec && rec.full; stopRec(); document.body.classList.add('rec');
+    if (!full) { document.body.classList.remove('rec'); return; }
+    document.body.classList.add('outro');   // the last frame keeps drifting slowly, the picture dims
+    setTimeout(() => document.getElementById('pContact').classList.add('open'), 1200);
+    setTimeout(() => { if (document.body.classList.contains('rec')) document.body.classList.add('fadeout'); }, 6200);
+    setTimeout(() => { if (document.body.classList.contains('rec')) location.href = 'plan/?rec=1'; }, 7600);
+  }
+  ['wheel', 'keydown', 'pointerdown'].forEach(ev => addEventListener(ev, () => { if (!rec) document.body.classList.remove('rec', 'outro', 'fadeout'); }, { passive: true }));
+  document.getElementById('recbtn').addEventListener('click', e => { e.stopPropagation(); startRec(true); });
+  function startRec(full = true) {
+    closePanels(); document.body.classList.add('rec');
+    T = +(new URLSearchParams(location.search).get('from') || 0); scrollTo(0, timeToY(T));   // ?from=25 starts the show later (for checks)
+    PARTS.forEach(p => { p.v.pause(); p.v.currentTime = 0; });
+    rec = { full, wait: 1.5, go: performance.now() + 1500, k: +(new URLSearchParams(location.search).get('speed') || localStorage.recSpeed || 1) };
+    setSpeed(rec.k);
+  }
+  // speed buttons in recording mode (also keys 1-5)
+  function setSpeed(k) {
+    if (rec) rec.k = k; localStorage.recSpeed = k;
+    document.querySelectorAll('.speed button').forEach(b => b.classList.toggle('on', +b.dataset.k === k));
+  }
+  document.querySelectorAll('.speed button').forEach(b => b.addEventListener('pointerdown', e => { e.stopPropagation(); setSpeed(+b.dataset.k); }));
+  // calm pace for talking over: glide between rooms, slow right down inside each room
+  const smooth = x => x <= 0 ? 0 : x >= 1 ? 1 : x * x * (3 - 2 * x);
+  function recSpeed(t) {
+    let slow = 0;
+    for (const s of SCENES) { const u = t - s.a; slow = Math.max(slow, smooth((u + 0.2) / 0.8) * (1 - smooth((u - 2.0) / 0.9))); }
+    const end = 0.12 + 0.88 * smooth((DUR - t) / 3.2);   // the last seconds glide to a soft stop
+    return Math.max(0.07, (0.6 - 0.38 * slow) * rec.k * end);   // 0.6x while moving, ~0.22x inside a room
+  }
+
+  let last = performance.now();
+  function loop(now) {
+    const dt = Math.min(0.05, (now - last) / 1000); last = now;
+    if (rec) {
+      if (rec.wait > 0) rec.wait = (rec.go - now) / 1000;
+      else {
+        const P0 = PARTS[partFor(T)];
+        if (!P0.v.paused && !P0.v.seeking) T = P0.a + P0.v.currentTime;
+        if (P0.v.ended || P0.v.currentTime >= P0.d - 0.02) T = Math.min(DUR, P0.a + P0.d + 0.001);
+        if (T >= DUR - 0.05) { finale(); requestAnimationFrame(loop); return; }
+      }
+    } else {
+      if (walk !== null) {
+        const m0 = maxScroll(), cur = m0 > 0 ? scrollY / m0 * DUR : 0, d = walk - cur;
+        if (Math.abs(d) < 0.03) walk = null;
+        else scrollTo(0, timeToY(cur + Math.sign(d) * Math.min(Math.abs(d), WALK_SPEED * dt)));
+      }
+      const dir = (keys.KeyW || keys.ArrowUp ? 1 : 0) - (keys.KeyS || keys.ArrowDown ? 1 : 0);
+      if (dir) scrollBy(0, dir * dt * PX_PER_SEC() * (keys.ShiftLeft ? 2 : 1));
+      const m = maxScroll(), target = m > 0 ? scrollY / m * DUR : 0;
+      T += (target - T) * (1 - Math.exp(-dt * 6));
+      if (Math.abs(target - T) < 0.002) T = target;
+    }
+    // show the right part and put it on the right frame
+    const pi = partFor(T), P = PARTS[pi];
+    if (pi !== shown) { PARTS.forEach((p, k) => p.v.classList.toggle('on', k === pi)); shown = pi; }
+    const lt = Math.min(P.d - 0.02, Math.max(0, T - P.a));
+    if (rec) {
+      if (rec.wait <= 0) { P.v.playbackRate = recSpeed(T); if (P.v.paused) { if (Math.abs(P.v.currentTime - lt) > 0.05) P.v.currentTime = lt; P.v.play().catch(() => {}); } }
+      const N = PARTS[pi + 1]; if (N && N.v.paused && N.v.currentTime !== 0) N.v.currentTime = 0;   // next part waits on its first frame
+    }
+    else { if (!P.v.paused) P.v.pause(); if (!P.v.seeking && Math.abs(P.v.currentTime - lt) > 1 / 60) P.v.currentTime = lt; }
+    PARTS.forEach((p, k) => { if (k !== pi && !p.v.paused) p.v.pause(); });
+
+    let si = 0; SCENES.forEach((s, i) => { if (T >= s.a - 0.05) si = i; });
+    setScene(si);
+    prog.style.width = (T / DUR * 100) + '%';
+    requestAnimationFrame(loop);
+  }
+  requestAnimationFrame(loop);
+
+  // open at a room from a link, e.g. index.html#living ; ?rec=1 starts recording mode
+  addEventListener('load', () => {
+    const p = new URLSearchParams(location.search);
+    if (p.has('rec')) return ready.then(startRec);
+    const s = SCENES.find(x => x.id === location.hash.slice(1));
+    if (s) { const start = Math.min(7.05, s.a); scrollTo(0, timeToY(start)); T = start; ready.then(() => goTo(s.a + 0.05)); }   // enter the flat, then walk to the room
+  });
+
+  // ---- panels ----
+  function closePanels() { document.querySelectorAll('.panel').forEach(p => p.classList.remove('open')); }
+  document.querySelectorAll('[data-p]').forEach(b => b.addEventListener('click', e => {
+    const p = document.getElementById(b.dataset.p), was = p.classList.contains('open'); closePanels(); if (!was) p.classList.add('open'); e.stopPropagation();
+  }));
+  document.querySelectorAll('.panel .x').forEach(x => x.onclick = closePanels);
+  document.querySelectorAll('.panel').forEach(p => p.addEventListener('click', e => e.stopPropagation()));
+  document.addEventListener('click', closePanels);
+  document.getElementById('form').addEventListener('submit', e => { e.preventDefault(); document.getElementById('ok').style.display = 'block'; });
+</script>
+</body>
+</html>

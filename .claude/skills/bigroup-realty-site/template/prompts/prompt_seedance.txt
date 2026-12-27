@@ -1,0 +1,20 @@
+Restyle this video into a photorealistic luxury apartment interior, architectural visualization quality, like a high-end real estate film.
+
+Keep EXACTLY the same camera movement, framing, room layout, wall positions and furniture positions from the source video. Do not add or remove objects, do not change the camera path, no cuts.
+
+Materials and colors:
+- warm cream and soft beige walls, smooth plaster
+- light natural oak wide-plank floor with subtle sheen
+- TV wall: vertical walnut wood slats, large black TV, low walnut console
+- open walnut shelves with books and small ceramic decor
+- sofa and two armchairs in off-white boucle fabric
+- round travertine coffee table
+- soft linen-colored rug
+- ceiling with recessed warm downlights and a flat white pendant lamp
+- floor-to-ceiling windows with thin black frames, city view at golden hour
+- green potted olive trees in light ceramic pots
+- kitchen in the background: greige cabinets, stone island, brass pendant lights
+
+Lighting: warm golden-hour sunlight coming through the windows, soft realistic shadows, gentle reflections on the floor and glass, calm cinematic mood.
+
+Style: photorealistic, 4K detail, sharp, natural colors, no people, no text, no logos, no flicker, stable geometry.

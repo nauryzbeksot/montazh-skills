@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atlant Unique — квартиры бизнес+ класса в Астане · концепт</title>
+<meta name="description" content="Atlant Unique — жилой комплекс бизнес+ класса в центре левого берега Астаны. Концепт-сайт.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root { --blue:#3152df; --blue-d:#2541b8; --ink:#1d1d1f; --mut:#6e6e73; --bg:#ffffff; --soft:#f4f5f7; --line:#e6e7eb; --r:16px; }
+  * { box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body { margin:0; font-family:Inter, Roboto, Helvetica, Arial, system-ui, sans-serif; color:var(--ink); background:var(--bg); -webkit-font-smoothing:antialiased; }
+  a { color:inherit; text-decoration:none; }
+  img, video { display:block; max-width:100%; }
+  .wrap { max-width:1200px; margin:0 auto; padding:0 24px; }
+  .btn { display:inline-flex; align-items:center; justify-content:center; gap:8px; height:48px; padding:0 22px; border-radius:8px; font:600 15px/1 Inter, sans-serif; border:0; cursor:pointer; white-space:nowrap; }
+  .btn-blue { background:var(--blue); color:#fff; } .btn-blue:hover { background:var(--blue-d); }
+  .btn-white { background:#fff; color:var(--ink); } .btn-white:hover { background:#eef0f4; }
+  .btn-soft { background:var(--soft); color:var(--ink); } .btn-soft:hover { background:#e9ebef; }
+  .tag { display:inline-block; padding:6px 10px; border-radius:6px; font:600 12px/1 Inter, sans-serif; background:#1d1d1f; color:#fff; }
+  .tag.blue { background:var(--blue); }
+
+  /* header */
+  header { position:sticky; top:0; z-index:20; background:rgba(255,255,255,.96); border-bottom:1px solid var(--line); }
+  header .wrap { display:flex; align-items:center; height:68px; gap:28px; }
+  .logo { font-weight:700; font-size:18px; letter-spacing:.14em; }
+  .logo small { display:block; font-size:10px; letter-spacing:.12em; color:var(--mut); font-weight:500; margin-top:3px; }
+  nav { display:flex; gap:24px; font-size:14px; color:#3a3a3c; white-space:nowrap; }
+  @media (max-width: 1120px) { nav { display:none; } }
+  nav a:hover { color:var(--blue); }
+  .hd-right { margin-left:auto; display:flex; align-items:center; gap:16px; }
+  .hd-phone { font-weight:600; font-size:15px; white-space:nowrap; }
+  header .btn { height:40px; font-size:14px; padding:0 16px; }
+
+  /* hero */
+  .hero { padding:20px 0 0; }
+  .hero-box { position:relative; border-radius:24px; overflow:hidden; height:min(78vh, 720px); min-height:520px; background:#0e1116; }
+  .hero-box video, .hero-box img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+  .hero-box::after { content:""; position:absolute; inset:0; background:linear-gradient(90deg, rgba(10,12,18,.72) 0%, rgba(10,12,18,.35) 45%, rgba(10,12,18,0) 75%), linear-gradient(0deg, rgba(10,12,18,.55), rgba(10,12,18,0) 40%); }
+  .hero-txt { position:absolute; z-index:2; left:48px; bottom:48px; right:48px; color:#fff; max-width:620px; }
+  .hero-txt .tag { background:rgba(255,255,255,.16); margin-right:6px; }
+  .hero-txt h1 { font-size:64px; line-height:1; font-weight:700; letter-spacing:-.02em; margin:18px 0 12px; }
+  .hero-txt p { font-size:18px; line-height:1.45; color:rgba(255,255,255,.88); margin:0 0 24px; }
+  .hero-price { display:flex; gap:28px; margin-bottom:28px; }
+  .hero-price b { display:block; font-size:28px; font-weight:700; white-space:nowrap; }
+  .hero-price span { font-size:13px; color:rgba(255,255,255,.75); }
+  .hero-cta { display:flex; gap:12px; flex-wrap:wrap; }
+
+  /* quick tiles */
+  .tiles { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin:20px 0 0; }
+  .tile { background:var(--soft); border-radius:var(--r); padding:20px; }
+  .tile b { display:block; font-size:24px; font-weight:700; margin-bottom:6px; }
+  .tile span { font-size:14px; color:var(--mut); }
+
+  section { padding:88px 0 0; }
+  h2 { font-size:40px; font-weight:600; letter-spacing:-.015em; margin:0 0 12px; line-height:1.1; }
+  .lead { font-size:17px; line-height:1.55; color:var(--mut); max-width:720px; margin:0 0 36px; }
+
+  /* gallery */
+  .gal { display:grid; grid-template-columns:repeat(6,1fr); grid-auto-rows:220px; gap:12px; }
+  .gal figure { margin:0; position:relative; border-radius:var(--r); overflow:hidden; background:#ddd; }
+  .gal img { width:100%; height:100%; object-fit:cover; }
+  .gal figcaption { position:absolute; left:14px; bottom:14px; background:rgba(255,255,255,.95); padding:8px 12px; border-radius:8px; font-size:13px; font-weight:600; }
+  .g1 { grid-column:span 4; grid-row:span 2; } .g2 { grid-column:span 2; } .g3 { grid-column:span 2; }
+  .g4 { grid-column:span 2; } .g5 { grid-column:span 2; } .g6 { grid-column:span 2; }
+
+  /* apartments */
+  .apts { display:grid; grid-template-columns:repeat(4,1fr); gap:16px; }
+  .apt { border:1px solid var(--line); border-radius:var(--r); padding:22px; display:flex; flex-direction:column; }
+  .apt .k { font-size:14px; color:var(--mut); margin-bottom:6px; }
+  .apt h3 { font-size:22px; margin:0 0 16px; font-weight:600; }
+  .apt dl { display:grid; grid-template-columns:1fr auto; gap:8px 12px; margin:0 0 20px; font-size:14px; }
+  .apt dt { color:var(--mut); } .apt dd { margin:0; font-weight:600; text-align:right; }
+  .apt .price { font-size:24px; font-weight:700; margin:auto 0 4px; }
+  .apt .pm { font-size:13px; color:var(--mut); margin-bottom:16px; }
+  .apt .btn { width:100%; }
+
+  /* calculator */
+  .calc { display:grid; grid-template-columns:1.15fr 1fr; gap:16px; }
+  .calc-l, .calc-r { border-radius:var(--r); padding:32px; }
+  .calc-l { background:var(--soft); }
+  .calc-r { background:var(--ink); color:#fff; display:flex; flex-direction:column; }
+  .fld { margin-bottom:26px; }
+  .fld label { display:flex; justify-content:space-between; font-size:14px; color:var(--mut); margin-bottom:12px; }
+  .fld label b { color:var(--ink); font-size:16px; }
+  input[type=range] { width:100%; accent-color:var(--blue); height:24px; }
+  .seg { display:flex; gap:8px; flex-wrap:wrap; }
+  .seg button { flex:1; min-width:120px; height:44px; border-radius:8px; border:1px solid var(--line); background:#fff; font:500 14px Inter, sans-serif; cursor:pointer; }
+  .seg button.on { background:var(--blue); border-color:var(--blue); color:#fff; }
+  .res-row { display:flex; justify-content:space-between; padding:14px 0; border-bottom:1px solid rgba(255,255,255,.12); font-size:15px; color:rgba(255,255,255,.75); }
+  .res-row b { color:#fff; font-size:17px; }
+  .res-big { font-size:40px; font-weight:700; margin:6px 0 22px; }
+  .calc-r .note { font-size:12px; color:rgba(255,255,255,.5); margin:16px 0 20px; line-height:1.5; }
+  .calc-r .btn { margin-top:auto; }
+
+  /* buy ways */
+  .ways { display:grid; grid-template-columns:repeat(4,1fr); gap:16px; }
+  .way { background:var(--soft); border-radius:var(--r); padding:24px; }
+  .way h4 { font-size:18px; margin:0 0 14px; font-weight:600; }
+  .way p { margin:0 0 6px; font-size:14px; color:var(--mut); }
+  .way p b { color:var(--ink); }
+
+  /* features */
+  .feat { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+  .feat-img { border-radius:var(--r); overflow:hidden; min-height:460px; }
+  .feat-img img { width:100%; height:100%; object-fit:cover; }
+  .feat-list { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  .fi { background:var(--soft); border-radius:var(--r); padding:20px; }
+  .fi b { display:block; font-size:16px; margin-bottom:6px; }
+  .fi span { font-size:14px; color:var(--mut); line-height:1.45; }
+
+  /* tour block */
+  .tour { position:relative; border-radius:24px; overflow:hidden; min-height:420px; display:flex; align-items:flex-end; background:#0e1116; }
+  .tour img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+  .tour::after { content:""; position:absolute; inset:0; background:linear-gradient(0deg, rgba(8,10,16,.85), rgba(8,10,16,.1) 70%); }
+  .tour-in { position:relative; z-index:2; padding:44px; color:#fff; max-width:640px; }
+  .tour-in h2 { color:#fff; }
+  .tour-in p { color:rgba(255,255,255,.8); font-size:17px; line-height:1.5; margin:0 0 24px; }
+
+  /* location */
+  .loc { display:grid; grid-template-columns:1fr 1.2fr; gap:16px; }
+  .loc-list { background:var(--soft); border-radius:var(--r); padding:28px; }
+  .loc-list li { display:flex; justify-content:space-between; padding:13px 0; border-bottom:1px solid var(--line); font-size:15px; }
+  .loc-list li span { color:var(--mut); }
+  .loc-list ul { list-style:none; margin:0; padding:0; }
+  .loc-img { border-radius:var(--r); overflow:hidden; min-height:420px; }
+  .loc-img img { width:100%; height:100%; object-fit:cover; }
+
+  /* lead form */
+  .lead-box { background:var(--blue); border-radius:24px; padding:48px; color:#fff; display:grid; grid-template-columns:1fr 1fr; gap:40px; align-items:center; }
+  .lead-box h2 { color:#fff; }
+  .lead-box p { color:rgba(255,255,255,.85); font-size:17px; line-height:1.5; margin:0; }
+  form { display:grid; gap:12px; }
+  form input, form select { height:52px; border-radius:8px; border:0; padding:0 16px; font:500 15px Inter, sans-serif; color:var(--ink); width:100%; }
+  form .btn { height:52px; background:var(--ink); color:#fff; }
+  form .ok { display:none; background:rgba(255,255,255,.15); padding:16px; border-radius:8px; font-size:15px; }
+  form small { font-size:12px; color:rgba(255,255,255,.7); }
+
+  footer { margin-top:88px; border-top:1px solid var(--line); padding:32px 0 40px; font-size:13px; color:var(--mut); line-height:1.6; }
+  footer .wrap { display:flex; justify-content:space-between; gap:32px; flex-wrap:wrap; }
+
+  @media (max-width: 980px) {
+    nav, .hd-phone { display:none; }
+    .hero-txt { left:24px; right:24px; bottom:28px; }
+    .hero-txt h1 { font-size:42px; }
+    .hero-price b { font-size:22px; }
+    .tiles, .apts, .ways { grid-template-columns:1fr 1fr; }
+    .gal { grid-template-columns:1fr 1fr; grid-auto-rows:170px; }
+    .g1 { grid-column:span 2; grid-row:span 2; } .g2,.g3,.g4,.g5,.g6 { grid-column:span 1; }
+    .calc, .feat, .loc, .lead-box { grid-template-columns:1fr; }
+    .feat-img, .loc-img { min-height:260px; }
+    h2 { font-size:30px; }
+    section { padding-top:64px; }
+    .lead-box { padding:28px; }
+    .tour-in { padding:28px; }
+  }
+  @media (max-width: 560px) {
+    .wrap { padding:0 16px; }
+    .tiles, .apts, .ways, .feat-list { grid-template-columns:1fr; }
+    .hero-box { min-height:560px; }
+    .hero-txt p { font-size:16px; }
+    .hero-price { gap:18px; } .hero-price b { font-size:18px; }
+    .hero-cta .btn { flex:1; }
+    .calc-l, .calc-r { padding:22px; }
+    .res-big { font-size:32px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="logo" href="#top">ATLANT UNIQUE<small>BI GROUP · АСТАНА</small></a>
+    <nav>
+      <a href="#gallery">О проекте</a>
+      <a href="#apts">Квартиры</a>
+      <a href="#calc">Калькулятор</a>
+      <a href="#buy">Способы покупки</a>
+      <a href="#loc">Расположение</a>
+    </nav>
+    <div class="hd-right">
+      <a class="hd-phone" href="#lead">Отдел продаж</a>
+      <a class="btn btn-blue" href="#lead">Консультация</a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <div class="wrap hero">
+    <div class="hero-box">
+      <video src="tour.mp4" poster="img/hero.jpg" autoplay muted loop playsinline></video>
+      <div class="hero-txt">
+        <span class="tag">Бизнес+</span><span class="tag">Строится</span>
+        <h1>Atlant Unique</h1>
+        <p>Жилой комплекс в центре левого берега Астаны. Угловые панорамные окна, приватный двор без машин и вид на Байтерек.</p>
+        <div class="hero-price">
+          <div><b>от 1 000 000 ₸</b><span>за м²</span></div>
+          <div><b>от 58,8 м²</b><span>2–5 комнат</span></div>
+          <div><b>3,3 м</b><span>потолки</span></div>
+        </div>
+        <div class="hero-cta">
+          <a class="btn btn-blue" href="#lead">Получить консультацию</a>
+          <a class="btn btn-white" href="#apts">Выбрать квартиру</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="tiles">
+      <div class="tile"><b>21 этаж</b><span>Этажность 8-9-16-21</span></div>
+      <div class="tile"><b>280 квартир</b><span>От 2 квартир на площадке</span></div>
+      <div class="tile"><b>Предчистовая</b><span>Отделка квартир</span></div>
+      <div class="tile"><b>2026–2027</b><span>Сдача второй и третьей очереди</span></div>
+    </div>
+  </div>
+
+  <section id="gallery">
+    <div class="wrap">
+      <h2>Дом, в котором хочется жить</h2>
+      <p class="lead">Просторные квартиры с панорамным остеклением, тёплые материалы и вид на город с высоты. Кадры из 3D-тура по квартире.</p>
+      <div class="gal">
+        <figure class="g1"><img src="img/living.jpg" alt="Гостиная"><figcaption>Гостиная</figcaption></figure>
+        <figure class="g2"><img src="img/kitchen2.jpg" alt="Кухня"><figcaption>Кухня с островом</figcaption></figure>
+        <figure class="g3"><img src="img/bedroom.jpg" alt="Спальня"><figcaption>Спальня</figcaption></figure>
+        <figure class="g4"><img src="img/bath.jpg" alt="Ванная"><figcaption>Ванная с окном</figcaption></figure>
+        <figure class="g5"><img src="img/yard.jpg" alt="Двор"><figcaption>Приватный двор</figcaption></figure>
+        <figure class="g6"><img src="img/night.jpg" alt="Вечерняя Астана"><figcaption>Вид на вечерний город</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="apts">
+    <div class="wrap">
+      <h2>Квартиры</h2>
+      <p class="lead">Цена рассчитана от 1 000 000 ₸ за м². Точную стоимость и наличие уточняйте в отделе продаж.</p>
+      <div class="apts">
+        <div class="apt">
+          <div class="k">2-комнатная</div><h3>58,8 м²</h3>
+          <dl><dt>Этаж</dt><dd>3 из 21</dd><dt>Потолки</dt><dd>3,3 м</dd><dt>Окна</dt><dd>панорамные</dd></dl>
+          <div class="price">63,7 млн ₸</div><div class="pm">≈ 1 083 000 ₸ за м²</div>
+          <a class="btn btn-soft" href="#lead" data-apt="2-комнатная, 58,8 м²">Узнать подробнее</a>
+        </div>
+        <div class="apt">
+          <div class="k">3-комнатная</div><h3>от 119,1 м²</h3>
+          <dl><dt>Этаж</dt><dd>5 из 21</dd><dt>Потолки</dt><dd>3,3 м</dd><dt>Окна</dt><dd>угловые</dd></dl>
+          <div class="price">от 119,1 млн ₸</div><div class="pm">от 1 000 000 ₸ за м²</div>
+          <a class="btn btn-soft" href="#lead" data-apt="3-комнатная, 119,1 м²">Узнать подробнее</a>
+        </div>
+        <div class="apt">
+          <div class="k">4-комнатная</div><h3>от 150 м²</h3>
+          <dl><dt>Этаж</dt><dd>по запросу</dd><dt>Потолки</dt><dd>3,3 м</dd><dt>Окна</dt><dd>угловые</dd></dl>
+          <div class="price">от 150 млн ₸</div><div class="pm">от 1 000 000 ₸ за м²</div>
+          <a class="btn btn-soft" href="#lead" data-apt="4-комнатная, от 150 м²">Узнать подробнее</a>
+        </div>
+        <div class="apt">
+          <div class="k">5-комнатная</div><h3>191 м²</h3>
+          <dl><dt>Этаж</dt><dd>по запросу</dd><dt>Потолки</dt><dd>3,3 м</dd><dt>Окна</dt><dd>угловые</dd></dl>
+          <div class="price">от 191 млн ₸</div><div class="pm">от 1 000 000 ₸ за м²</div>
+          <a class="btn btn-soft" href="#lead" data-apt="5-комнатная, 191 м²">Узнать подробнее</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="calc">
+    <div class="wrap">
+      <h2>Рассчитайте стоимость</h2>
+      <p class="lead">Выберите площадь и способ покупки — посчитаем первый взнос и ежемесячный платёж.</p>
+      <div class="calc">
+        <div class="calc-l">
+          <div class="fld"><label>Площадь квартиры <b id="vArea">80 м²</b></label><input id="area" type="range" min="58" max="191" step="1" value="80"></div>
+          <div class="fld"><label>Цена за м² <b id="vPm">1 000 000 ₸</b></label><input id="pm" type="range" min="1000000" max="1200000" step="10000" value="1000000"></div>
+          <div class="fld"><label>Способ покупки</label>
+            <div class="seg" id="way">
+              <button data-w="inst" class="on">Рассрочка 24 мес</button>
+              <button data-w="ipo">Ипотека 20 лет</button>
+            </div>
+          </div>
+          <div class="fld"><label>Первый взнос <b id="vDp">30%</b></label><input id="dp" type="range" min="20" max="90" step="5" value="30"></div>
+        </div>
+        <div class="calc-r">
+          <div style="font-size:15px;color:rgba(255,255,255,.7)">Стоимость квартиры</div>
+          <div class="res-big" id="rTotal">80 000 000 ₸</div>
+          <div class="res-row"><span>Первый взнос</span><b id="rDp">24 000 000 ₸</b></div>
+          <div class="res-row"><span>Ежемесячный платёж</span><b id="rMon">2 333 333 ₸</b></div>
+          <div class="res-row"><span>Срок</span><b id="rTerm">24 месяца</b></div>
+          <div class="note">Расчёт ориентировочный. Рассрочка от застройщика — от 30% на 24 месяца. Ипотека — от 20% на срок до 20 лет, ставка от 17%. Не является публичной офертой.</div>
+          <a class="btn btn-blue" href="#lead">Получить точный расчёт</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="buy">
+    <div class="wrap">
+      <h2>Способы покупки</h2>
+      <p class="lead">Подберём удобный вариант: рассрочка от застройщика, ипотека или обмен вашей квартиры на новую.</p>
+      <div class="ways">
+        <div class="way"><h4>Рассрочка</h4><p>Первый взнос <b>30%</b></p><p>Срок <b>24 месяца</b></p><p>Без переплаты</p></div>
+        <div class="way"><h4>«Цифровая» ипотека</h4><p>Первый взнос <b>от 20%</b></p><p>Срок <b>до 20 лет</b></p><p>Ставка <b>от 17,3%</b></p></div>
+        <div class="way"><h4>«Каскадная» ипотека</h4><p>Первый взнос <b>от 20%</b></p><p>Срок <b>до 20 лет</b></p><p>Ставка <b>от 17%</b></p></div>
+        <div class="way"><h4>Trade-in</h4><p>Обмен старой квартиры на новую</p><p>Оценка и оформление в одном месте</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>Преимущества</h2>
+      <p class="lead">Бизнес+ класс: продуманная архитектура, приватный двор и сервис для всей семьи.</p>
+      <div class="feat">
+        <div class="feat-img"><img src="img/tower.jpg" alt="Atlant Unique"></div>
+        <div class="feat-list">
+          <div class="fi"><b>Угловые панорамные окна</b><span>Европейский профиль, тройное остекление, виды на город.</span></div>
+          <div class="fi"><b>Двор без машин</b><span>Ландшафтное озеленение, тихие зоны отдыха, видеонаблюдение.</span></div>
+          <div class="fi"><b>Для детей</b><span>Kid's room, горки, качели-гнёзда, батуты и скалодром во дворе.</span></div>
+          <div class="fi"><b>Fitness room</b><span>Свой спортзал и воркаут-площадка на территории.</span></div>
+          <div class="fi"><b>Smart-решения</b><span>Умный дом, электрозамки, видеодомофон, Face ID.</span></div>
+          <div class="fi"><b>Лобби и сервис</b><span>Центральное лобби, охрана 24/7, управляющая компания BI Service.</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="tour3d">
+    <div class="wrap">
+      <div class="tour">
+        <img src="img/living2.jpg" alt="3D-тур">
+        <div class="tour-in">
+          <span class="tag blue">3D-тур</span>
+          <h2 style="margin-top:16px">Прогуляйтесь по квартире</h2>
+          <p>Пролистайте тур колесом мыши: подлёт к 17 этажу, гостиная, кухня, спальня, ванная и двор.</p>
+          <a class="btn btn-white" href="tour/">Открыть 3D-тур</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="loc">
+    <div class="wrap">
+      <h2>Центр левого берега</h2>
+      <p class="lead">Астана, Есильский район, ул. Динмухамед Конаев, 3. Всё важное — в шаге от дома.</p>
+      <div class="loc">
+        <div class="loc-list"><ul>
+          <li>Бульвар «Нуржол»<span>рядом</span></li>
+          <li>Байтерек<span>пешком</span></li>
+          <li>Парк «Гашыктар»<span>рядом</span></li>
+          <li>ТРЦ «Хан Шатыр»<span>рядом</span></li>
+          <li>Театр «Астана Опера»<span>рядом</span></li>
+          <li>ТРЦ Asia Park, «Керуен»<span>рядом</span></li>
+          <li>Детские сады<span>5–7 мин пешком</span></li>
+        </ul></div>
+        <div class="loc-img"><img src="img/hero.jpg" alt="Вид на левый берег Астаны"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="lead">
+    <div class="wrap">
+      <div class="lead-box">
+        <div>
+          <h2>Получите консультацию</h2>
+          <p>Менеджер расскажет о свободных квартирах, ценах и акциях, подберёт способ покупки и запишет на просмотр.</p>
+        </div>
+        <form id="form">
+          <input name="name" placeholder="Ваше имя" required autocomplete="name">
+          <input name="phone" placeholder="+7 (___) ___-__-__" required inputmode="tel" autocomplete="tel">
+          <select name="apt" id="aptSel">
+            <option>Любая квартира</option>
+            <option>2-комнатная, 58,8 м²</option>
+            <option>3-комнатная, 119,1 м²</option>
+            <option>4-комнатная, от 150 м²</option>
+            <option>5-комнатная, 191 м²</option>
+          </select>
+          <button class="btn" type="submit">Отправить заявку</button>
+          <div class="ok" id="ok">Спасибо! Это демо-версия сайта — заявка никуда не отправлена.</div>
+          <small>Нажимая кнопку, вы соглашаетесь на обработку персональных данных.</small>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><b style="color:var(--ink)">Atlant Unique</b><br>Астана, Есильский р-н, ул. Динмухамед Конаев, 3<br>Застройщик — BI Group</div>
+    <div style="max-width:560px">Концепт-сайт, сделан для демонстрации. Не является официальным сайтом BI Group и публичной офертой. Изображения — визуализация, созданная ИИ. Цены — по открытым данным krisha.kz, декабрь 2026; актуальные условия уточняйте у застройщика.</div>
+  </div>
+</footer>
+
+<script>
+  const fmt = n => Math.round(n).toLocaleString('ru-RU').replace(/,/g, ' ') + ' ₸';
+  const $ = id => document.getElementById(id);
+  let way = 'inst';
+  function calc() {
+    const a = +$('area').value, pm = +$('pm').value;
+    let dpP = +$('dp').value;
+    if (way === 'inst' && dpP < 30) { dpP = 30; $('dp').value = 30; }
+    const total = a * pm, dp = total * dpP / 100, rest = total - dp;
+    let mon, term;
+    if (way === 'inst') { mon = rest / 24; term = '24 месяца'; }
+    else { const r = 0.17 / 12, n = 240; mon = rest * r / (1 - Math.pow(1 + r, -n)); term = '20 лет'; }
+    $('vArea').textContent = a + ' м²'; $('vPm').textContent = fmt(pm); $('vDp').textContent = dpP + '%';
+    $('rTotal').textContent = fmt(total); $('rDp').textContent = fmt(dp); $('rMon').textContent = fmt(mon); $('rTerm').textContent = term;
+  }
+  ['area', 'pm', 'dp'].forEach(id => $(id).addEventListener('input', calc));
+  document.querySelectorAll('#way button').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('#way button').forEach(x => x.classList.remove('on')); b.classList.add('on'); way = b.dataset.w;
+    $('dp').min = way === 'inst' ? 30 : 20; calc();
+  }));
+  calc();
+  document.querySelectorAll('[data-apt]').forEach(a => a.addEventListener('click', () => { $('aptSel').value = a.dataset.apt; }));
+  $('form').addEventListener('submit', e => { e.preventDefault(); $('ok').style.display = 'block'; e.target.querySelector('button').disabled = true; });
+</script>
+</body>
+</html>
